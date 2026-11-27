@@ -1,0 +1,11 @@
+node_modules/
+tools/
+previews*/
+chunks*/
+*.pcm
+assets/qingtian_full.mp3
+assets/chorus_*.mp3
+assets/prechorus_*.mp3
+review_*.mp4
+.DS_Store
+Thumbs.db

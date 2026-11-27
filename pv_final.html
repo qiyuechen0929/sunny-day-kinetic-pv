@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>晴天 · SUNNY DAY ULTIMATE FINALE</title>
+<style>
+  @font-face {
+    font-family: 'SHSerifHeavy';
+    src: url('file:///C:/Windows/Fonts/Source%20Han%20Serif%20SC%20Heavy%20(TrueType).ttf') format('truetype');
+    font-weight: 900;
+  }
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('file:///C:/Windows/Fonts/NotoSerifSC-VF.ttf') format('truetype');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'NotoSansSC';
+    src: url('file:///C:/Windows/Fonts/NotoSansSC-VF.ttf') format('truetype');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'STKaiti';
+    src: url('file:///C:/Windows/Fonts/STKAITI.TTF') format('truetype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'CodeMono';
+    src: url('file:///C:/Windows/Fonts/SourceCodePro-Regular.ttf') format('truetype');
+    font-weight: 400;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #060910;
+    font-family: 'NotoSerifSC', 'NotoSansSC', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative; width: 1920px; height: 1080px;
+    overflow: hidden; background: #060910;
+    perspective: 1400px;
+  }
+
+  .scene {
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none; overflow: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .full-bleed {
+    position: absolute; inset: -60px;
+    width: 2040px; height: 1200px;
+    object-fit: cover; transform-origin: center center;
+  }
+
+  .paper-grid {
+    background-color: #F6F3EB;
+    background-image:
+      linear-gradient(rgba(30, 52, 84, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 52, 84, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .serif-heavy { font-family: 'SHSerifHeavy', 'NotoSerifSC', serif; font-weight: 900; }
+  .serif-thin { font-family: 'NotoSerifSC', serif; font-weight: 400; }
+  .sans-mid { font-family: 'NotoSansSC', sans-serif; font-weight: 500; }
+  .kaiti { font-family: 'STKaiti', 'NotoSerifSC', serif; }
+  .mono { font-family: 'CodeMono', monospace; letter-spacing: 0.22em; text-transform: uppercase; }
+  .vertical-rl { writing-mode: vertical-rl; text-orientation: upright; }
+
+  .ghost-text {
+    position: absolute; font-family: 'SHSerifHeavy', serif; font-weight: 900;
+    color: transparent; -webkit-text-stroke: 2px rgba(24, 46, 78, 0.095);
+    line-height: 1; white-space: nowrap;
+  }
+  .ghost-text-light { -webkit-text-stroke: 2px rgba(255, 255, 255, 0.11); }
+
+  .polaroid {
+    background: #FCFBF7; padding: 18px 18px 64px 18px;
+    box-shadow: 0 32px 74px rgba(15, 28, 48, 0.24), 0 4px 14px rgba(15, 28, 48, 0.08);
+    border: 1px solid rgba(255,255,255,0.92);
+  }
+  .tape {
+    position: absolute; width: 112px; height: 30px;
+    background: rgba(236, 214, 146, 0.66); box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  .letterbox-top, .letterbox-bottom {
+    position: absolute; left: 0; width: 1920px; height: 0px;
+    background: #05080F; z-index: 42;
+  }
+  .letterbox-top { top: 0; }
+  .letterbox-bottom { bottom: 0; }
+
+  .cinema-sub {
+    position: absolute; bottom: 138px; left: 0; width: 100%;
+    text-align: center; z-index: 28;
+  }
+  .cinema-sub-cn {
+    font-size: 54px; color: #FFFFFF; letter-spacing: 0.28em;
+    text-shadow: 0 4px 26px rgba(0, 0, 0, 0.82), 0 0 18px rgba(0, 0, 0, 0.45);
+  }
+  .cinema-sub-en {
+    margin-top: 12px; font-size: 14px; color: rgba(232, 240, 255, 0.76);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+  .char-span { display: inline-block; will-change: transform, opacity, filter; }
+
+  /* ==================== 脑洞大招 ①: 2026->2003 复古随身听磁带时光机开场 ==================== */
+  #act1 { background: #0B121F; }
+  #cassette-overlay {
+    position: absolute; inset: 0; z-index: 26;
+    background: radial-gradient(circle at 50% 50%, rgba(16, 28, 48, 0.86) 0%, rgba(6, 10, 18, 0.96) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  #cassette-body {
+    width: 640px; height: 390px; border-radius: 22px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 100%);
+    border: 1.5px solid rgba(255, 240, 200, 0.32);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.28);
+    backdrop-filter: blur(18px);
+    position: relative; padding: 26px 34px;
+  }
+  .cas-label {
+    height: 112px; border-radius: 10px;
+    background: linear-gradient(90deg, #F6EFE0 0%, #EFE4CC 100%);
+    padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 6px solid #E5AE35;
+  }
+  .cas-window {
+    margin: 28px auto 0; width: 420px; height: 118px; border-radius: 59px;
+    background: rgba(6, 10, 18, 0.72); border: 1.5px solid rgba(255, 232, 175, 0.28);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 38px;
+  }
+  #cas-year-bar {
+    margin-top: 28px; display: flex; align-items: center; gap: 22px;
+    color: #FFF6DC; font-size: 20px;
+  }
+  #cas-year-num {
+    font-size: 46px; font-weight: 700; color: #FFD670; letter-spacing: 0.14em;
+    text-shadow: 0 0 24px rgba(255, 214, 112, 0.65);
+  }
+  #cas-status {
+    padding: 4px 14px; border: 1px solid rgba(255, 214, 112, 0.65);
+    border-radius: 4px; font-size: 13px; color: #FFD670;
+  }
+
+  #a1-split-wrap { position: absolute; inset: 0; opacity: 0; z-index: 12; }
+  .a1-panel {
+    position: absolute; top: 112px; height: 856px; overflow: hidden;
+    border-left: 3px solid rgba(255, 244, 214, 0.85);
+    border-right: 3px solid rgba(255, 244, 214, 0.85);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .a1-panel img { position: absolute; width: 2200px; height: 1240px; object-fit: cover; }
+  #a1-grad {
+    position: absolute; inset: 0; z-index: 15;
+    background: linear-gradient(180deg, rgba(10,16,28,0.34) 0%, transparent 28%, transparent 62%, rgba(8,12,22,0.85) 100%);
+  }
+
+  /* ==================== ACT 2: 纸飞机划过发光五线谱黑板 ==================== */
+  #act2 {
+    background:
+      radial-gradient(ellipse at 25% 25%, rgba(62, 106, 84, 0.44) 0%, transparent 55%),
+      radial-gradient(ellipse at 78% 72%, rgba(28, 52, 44, 0.58) 0%, transparent 60%),
+      linear-gradient(160deg, #1E342B 0%, #14241F 52%, #0D1915 100%);
+  }
+  #a2-sun-slash {
+    position: absolute; inset: 0;
+    background: linear-gradient(122deg, transparent 15%, rgba(255, 226, 150, 0.16) 34%, rgba(255, 226, 150, 0.05) 50%, transparent 65%);
+  }
+  #a2-board-frame { position: absolute; inset: 128px 96px; border: 1px solid rgba(255, 248, 232, 0.15); }
+  #a2-staff-svg { position: absolute; left: 160px; top: 215px; width: 1600px; height: 220px; }
+  #a2-plane-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 18; }
+  #a2-chalk-box {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; z-index: 15; padding-top: 85px;
+  }
+  #a2-chalk-1 {
+    font-size: 92px; color: rgba(252, 248, 236, 0.96); letter-spacing: 0.34em;
+    text-shadow: 0 0 18px rgba(255, 250, 235, 0.32); margin-bottom: 30px;
+  }
+  #a2-chalk-2 { font-size: 58px; color: rgba(255, 236, 185, 0.92); letter-spacing: 0.36em; }
+  #a2-chalk-en { position: absolute; bottom: 152px; left: 0; width: 100%; text-align: center; font-size: 14px; color: rgba(235, 245, 238, 0.54); }
+
+  /* ==================== ACT 3: 雨夜水面涟漪 + 倒影字 ==================== */
+  #act3 { background: radial-gradient(ellipse at 50% 32%, #132C4D 0%, #09172A 58%, #040B16 100%); }
+  #a3-water-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #a3-reflect {
+    position: absolute; bottom: 52px; left: 0; width: 100%; text-align: center;
+    transform: scaleY(-0.65) skewX(-6deg); opacity: 0.24; filter: blur(3px); z-index: 25;
+  }
+
+  /* ==================== ACT 4: 夕阳走廊奔跑 + 监看特写窗 ==================== */
+  #act4 { background: #1A1412; }
+  #a4-grad {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(18, 12, 10, 0.66) 0%, transparent 45%, rgba(255, 210, 120, 0.16) 100%),
+      linear-gradient(180deg, rgba(15,10,8,0.28) 0%, transparent 30%, transparent 65%, rgba(15,10,8,0.78) 100%);
+  }
+  #a4-inset-card {
+    position: absolute; right: 92px; bottom: 132px; width: 420px; height: 236px;
+    border: 2px solid rgba(255, 242, 205, 0.82); overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); z-index: 22;
+  }
+  #a4-inset-card img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.65) translate(6%, 12%); }
+  #a4-inset-tag { position: absolute; bottom: 10px; right: 14px; font-size: 11px; color: #FFF8E3; background: rgba(16, 22, 34, 0.62); padding: 3px 8px; }
+  #a4-title-wrap { position: absolute; left: 82px; top: 218px; z-index: 20; }
+  #a4-kicker { font-size: 13px; color: #FFE19C; margin-bottom: 14px; text-shadow: 0 2px 12px rgba(0,0,0,0.65); }
+  #a4-big {
+    font-size: 78px; color: #FFFDF7; line-height: 1.24; letter-spacing: 0.08em;
+    text-shadow: 0 10px 44px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 200, 100, 0.35);
+  }
+
+  /* ==================== ACT 5: 3D 星河穿越 + 流星雨 ==================== */
+  #act5 { background: radial-gradient(ellipse at 50% 50%, #102446 0%, #081224 55%, #030710 100%); }
+  #a5-sky-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #a5-ask-box { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 22; }
+  #a5-ask-1 { font-size: 46px; color: rgba(235, 243, 255, 0.92); letter-spacing: 0.44em; margin-bottom: 26px; text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+  #a5-ask-2 { font-size: 112px; color: #FFFFFF; letter-spacing: 0.24em; text-shadow: 0 10px 48px rgba(0,0,0,0.85), 0 0 42px rgba(150, 205, 255, 0.55); }
+
+  /* ==================== ACT 6 (副歌1): 刮风这天 ==================== */
+  #s1-sunbeam {
+    position: absolute; top: -220px; right: -120px; width: 1150px; height: 1550px;
+    background: linear-gradient(125deg, rgba(255, 224, 130, 0.34) 0%, rgba(255, 240, 190, 0.08) 45%, transparent 72%);
+    transform: rotate(-18deg);
+  }
+  #s1-girl-wrap { position: absolute; left: 105px; bottom: -25px; width: 820px; height: 1090px; transform-origin: center bottom; }
+  #s1-girl { width: 100%; height: 100%; object-fit: contain; filter: contrast(1.04) saturate(1.06) drop-shadow(0 22px 38px rgba(23, 43, 73, 0.16)); }
+  #s1-flower { position: absolute; right: 76px; bottom: 54px; width: 260px; height: 260px; object-fit: contain; opacity: 0.94; }
+  .s1-navy-block {
+    position: absolute; left: 980px; top: 195px; width: 220px; height: 410px;
+    background: #172B49; box-shadow: 18px 22px 0 rgba(232, 184, 56, 0.40);
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;
+  }
+  .s1-navy-block span { color: #F6F3EB; font-size: 158px; line-height: 1.05; }
+  .s1-side-title { position: absolute; left: 1245px; top: 235px; color: #172B49; font-size: 124px; letter-spacing: 0.06em; }
+  .s1-sub-box { position: absolute; left: 1250px; top: 430px; padding: 14px 28px; background: rgba(23, 43, 73, 0.08); border-left: 5px solid #E8B838; }
+  .s1-sub-text { font-size: 46px; color: #1A2F4F; letter-spacing: 0.16em; }
+  .s1-en { position: absolute; left: 1250px; top: 538px; font-size: 15px; color: rgba(23, 43, 73, 0.52); }
+  .s1-vert-note {
+    position: absolute; left: 72px; top: 150px; font-size: 20px;
+    color: rgba(23, 43, 73, 0.58); letter-spacing: 0.35em;
+    border-right: 1.5px solid rgba(23, 43, 73, 0.22); padding-right: 14px; line-height: 1.4;
+  }
+
+  /* ==================== ACT 7 (副歌2): 暴雨 + 远景闪电 ==================== */
+  #scene2 { background: #081324; }
+  #s2-lightning {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 65% 15%, rgba(190, 228, 255, 0.75) 0%, rgba(110, 175, 255, 0.24) 45%, transparent 78%);
+    opacity: 0; mix-blend-mode: screen; z-index: 8;
+  }
+  #s2-gradient {
+    position: absolute; inset: 0; z-index: 6;
+    background:
+      linear-gradient(90deg, rgba(7, 15, 29, 0.78) 0%, rgba(7, 15, 29, 0.20) 48%, rgba(7, 15, 29, 0.42) 100%),
+      linear-gradient(0deg, rgba(7, 15, 29, 0.85) 0%, transparent 45%);
+  }
+  #s2-impact-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 15; }
+  #s2-impact-word {
+    font-size: 215px; color: #F4F7FC; letter-spacing: 0.28em;
+    text-shadow: -5px 0 0 rgba(255, 80, 120, 0.48), 5px 0 0 rgba(70, 185, 255, 0.58), 0 12px 50px rgba(0, 0, 0, 0.65);
+  }
+  #s2-rain-title { position: absolute; left: 115px; top: 205px; color: #FFFFFF; z-index: 15; font-size: 142px; line-height: 1.12; letter-spacing: 0.08em; text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55); }
+  #s2-glass-bar { position: absolute; left: 115px; bottom: 135px; padding: 20px 42px; z-index: 15; background: rgba(15, 32, 58, 0.58); backdrop-filter: blur(14px); border: 1px solid rgba(180, 215, 255, 0.26); border-left: 5px solid #7AB8FF; }
+  #s2-sub { font-size: 48px; color: #EAF3FF; letter-spacing: 0.22em; }
+  #s2-en { margin-top: 8px; font-size: 13px; color: rgba(180, 215, 255, 0.68); }
+
+  /* ==================== ACT 8 (副歌3): 拍立得化学显影 + 复古邮戳 ==================== */
+  #scene3 {
+    background-color: #EBF0F5;
+    background-image:
+      linear-gradient(rgba(30, 55, 88, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 55, 88, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  #s3-main-photo { position: absolute; right: 110px; top: 125px; width: 960px; height: 760px; }
+  #s3-main-photo img { width: 100%; height: 676px; object-fit: cover; display: block; }
+  #s3-postmark {
+    position: absolute; right: -34px; top: -32px; width: 148px; height: 148px;
+    border-radius: 50%; border: 3px double rgba(188, 58, 52, 0.72);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: rgba(188, 58, 52, 0.78); transform: rotate(16deg);
+    background: rgba(252, 249, 242, 0.65); z-index: 20;
+  }
+  .polaroid-caption { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; color: #495E78; font-size: 15px; }
+  #s3-mini-photo { position: absolute; left: 335px; bottom: 84px; width: 315px; height: 365px; padding: 14px 14px 48px 14px; }
+  #s3-mini-photo img { width: 100%; height: 290px; object-fit: cover; background: #F6F3EB; }
+  #s3-title-vert { position: absolute; left: 118px; top: 120px; font-size: 98px; color: #172B49; letter-spacing: 0.16em; line-height: 1; }
+  #s3-sub-wrap { position: absolute; left: 335px; top: 145px; width: 480px; }
+  #s3-sub-line { width: 90px; height: 3px; background: #3B6AA0; margin-bottom: 26px; }
+  #s3-sub-text { font-size: 54px; color: #1D3557; line-height: 1.5; letter-spacing: 0.14em; }
+  #s3-sub-en { margin-top: 22px; font-size: 14px; color: rgba(29, 53, 87, 0.55); }
+
+  /* ==================== ACT 9 (副歌4): 雨后彩虹日晕 + 液态金音波 ==================== */
+  #scene4 { background: #0B172B; }
+  #s4-day-sky {
+    position: absolute; inset: 0; opacity: 0;
+    background: linear-gradient(180deg, #1B55A4 0%, #4A92DA 44%, #9AC8F0 76%, #F6E6C6 100%);
+  }
+  #s4-rainbow-halo {
+    position: absolute; left: 50%; top: 46%; width: 920px; height: 920px;
+    margin-left: -460px; margin-top: -460px; border-radius: 50%;
+    background: radial-gradient(circle,
+      transparent 58%,
+      rgba(255, 130, 150, 0.16) 63%,
+      rgba(255, 210, 110, 0.20) 67%,
+      rgba(145, 240, 195, 0.16) 71%,
+      rgba(130, 195, 255, 0.18) 75%,
+      rgba(185, 145, 255, 0.12) 79%,
+      transparent 85%);
+    opacity: 0; mix-blend-mode: screen; filter: blur(10px);
+  }
+  #s4-sky-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 46%, rgba(255, 224, 138, 0.40) 0%, rgba(246, 178, 86, 0.14) 28%, rgba(16, 33, 60, 0.90) 68%, #091324 100%);
+  }
+  #s4-wave-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 12; }
+  #s4-sun-core {
+    position: absolute; left: 50%; top: 46%; width: 420px; height: 420px;
+    margin-left: -210px; margin-top: -210px; border-radius: 50%;
+    background: radial-gradient(circle, #FFFDF6 0%, #FFF1BE 56%, rgba(255, 212, 102, 0.28) 82%, transparent 100%);
+    box-shadow: 0 0 95px rgba(255, 224, 128, 0.85), 0 0 220px rgba(255, 190, 90, 0.45);
+    z-index: 13;
+  }
+  #s4-orbit-svg { position: absolute; left: 50%; top: 46%; width: 700px; height: 700px; margin-left: -350px; margin-top: -350px; z-index: 14; }
+  #s4-center-copy { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); text-align: center; width: 1400px; z-index: 16; }
+  #s4-top-tag { font-size: 30px; color: #1C3152; letter-spacing: 0.65em; margin-bottom: 16px; font-weight: 600; }
+  #s4-hero { font-size: 168px; color: #16263E; letter-spacing: 0.18em; line-height: 1.05; text-shadow: 0 0 42px rgba(255, 250, 230, 0.95); }
+  #s4-second-line {
+    position: absolute; left: 0; top: 765px; width: 100%; text-align: center;
+    font-size: 52px; color: #FFFDF5; letter-spacing: 0.32em; z-index: 18;
+    text-shadow: 0 4px 28px rgba(14, 42, 84, 0.72), 0 0 18px rgba(14, 42, 84, 0.45);
+  }
+  #s4-bottom-en { position: absolute; bottom: 84px; left: 0; width: 100%; text-align: center; font-size: 14px; color: rgba(255, 245, 214, 0.82); z-index: 18; }
+
+  /* ==================== ACT 10-11 (副歌5-6): 镂空穿屏 -> 双眸流光 -> 动态泪珠 ==================== */
+  #scene56 { background: #060910; }
+  #s5-knockout-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 26; pointer-events: none; }
+  #s56-img-open, #s56-img-tear { position: absolute; left: 0; top: 90px; width: 1920px; height: 900px; object-fit: cover; transform-origin: center center; }
+  #s56-img-tear { opacity: 0; }
+  #s56-micro-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 16; pointer-events: none; }
+  #s56-cinema-vignette { position: absolute; inset: 0; z-index: 18; background: linear-gradient(180deg, rgba(6,9,16,0.48) 0%, transparent 24%, transparent 64%, rgba(6,9,16,0.88) 100%); }
+
+  /* ==================== ACT 12-13 (副歌7-8): 3D 35mm 回忆胶片 + 磁带停转闭环终幕 ==================== */
+  #scene78 {
+    background-color: #F6F2E9;
+    background-image:
+      radial-gradient(circle at 75% 32%, rgba(255, 206, 128, 0.38) 0%, transparent 52%),
+      linear-gradient(rgba(30, 52, 84, 0.042) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 52, 84, 0.042) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+  }
+  #filmstrip-3d {
+    position: absolute; left: -200px; top: 655px; width: 3200px; height: 220px;
+    background: #141923;
+    border-top: 18px dashed rgba(246, 242, 233, 0.72);
+    border-bottom: 18px dashed rgba(246, 242, 233, 0.72);
+    display: flex; align-items: center; gap: 28px; padding: 0 40px;
+    box-shadow: 0 28px 64px rgba(18, 28, 46, 0.24);
+    z-index: 8;
+  }
+  .film-frame { width: 295px; height: 162px; flex-shrink: 0; overflow: hidden; border: 2px solid rgba(255, 232, 175, 0.35); background: #0B1018; position: relative; }
+  .film-frame img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.18) contrast(1.06); }
+  .film-num { position: absolute; bottom: 4px; right: 8px; font-size: 10px; color: rgba(255, 215, 130, 0.85); font-family: 'CodeMono', monospace; }
+
+  #s78-girl-wrap { position: absolute; right: 155px; bottom: -20px; width: 700px; height: 960px; transform-origin: center bottom; z-index: 15; }
+  #s78-girl { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 34px rgba(23, 43, 73, 0.16)); }
+  #s7-copy { position: absolute; left: 148px; top: 155px; z-index: 18; }
+  #s7-title-1 { font-size: 122px; color: #1A2F4F; letter-spacing: 0.12em; }
+  #s7-divider { margin-top: 22px; width: 140px; height: 4px; background: #E4AE38; }
+  #s7-title-2 { margin-top: 28px; font-size: 60px; color: #2B456B; letter-spacing: 0.18em; }
+  #s7-tag { margin-top: 24px; font-size: 15px; color: rgba(26, 47, 79, 0.52); }
+
+  #s8-copy-box { position: absolute; left: 148px; top: 195px; opacity: 0; z-index: 18; }
+  #s8-line1 { font-size: 56px; color: #324A6D; letter-spacing: 0.22em; margin-bottom: 24px; }
+  #s8-line2 { font-size: 64px; color: #1A2F4F; letter-spacing: 0.22em; }
+  #s8-en { margin-top: 24px; font-size: 14px; color: rgba(26, 47, 79, 0.48); }
+
+  #s8-bye-stage {
+    position: absolute; inset: 0; background: #F7F4EC;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; z-index: 25;
+  }
+  #s8-bye-word { font-size: 196px; color: #152640; letter-spacing: 0.45em; padding-left: 0.45em; }
+  #s8-bye-sub { margin-top: 28px; font-size: 18px; color: rgba(21, 38, 64, 0.52); letter-spacing: 0.42em; }
+  #s8-tape-stop {
+    margin-top: 34px; padding: 6px 20px; border: 1px solid rgba(21, 38, 64, 0.25);
+    border-radius: 99px; font-size: 12px; color: rgba(21, 38, 64, 0.62);
+    display: flex; align-items: center; gap: 10px;
+  }
+  #s8-end-card { position: absolute; bottom: 84px; display: flex; align-items: center; gap: 24px; color: rgba(21, 38, 64, 0.65); font-size: 20px; letter-spacing: 0.3em; }
+  .end-line { width: 48px; height: 1px; background: rgba(21, 38, 64, 0.35); }
+
+  /* ==================== 全局层 ==================== */
+  #fx-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 36; }
+  #transition-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 46; }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 56%, rgba(6, 10, 20, 0.26) 100%); pointer-events: none; z-index: 47; }
+  #intro-fade { position: absolute; inset: 0; background: #05080F; opacity: 0; z-index: 61; pointer-events: none; }
+  #outro-fade { position: absolute; inset: 0; background: #F7F4EC; opacity: 0; z-index: 60; pointer-events: none; }
+
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 52; }
+  .hud-top-left { position: absolute; top: 36px; left: 52px; display: flex; align-items: center; gap: 14px; font-size: 13px; }
+  .hud-dot { width: 8px; height: 8px; border-radius: 50%; background: #E8B838; box-shadow: 0 0 12px rgba(232, 184, 56, 0.85); }
+  .hud-top-right { position: absolute; top: 36px; right: 52px; font-size: 13px; text-align: right; }
+  .hud-bottom-left { position: absolute; bottom: 34px; left: 52px; display: flex; align-items: center; gap: 16px; font-size: 13px; }
+  .progress-track { width: 190px; height: 2px; background: rgba(140, 150, 170, 0.3); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: #E8B838; }
+  .hud-bottom-right { position: absolute; bottom: 32px; right: 52px; display: flex; align-items: flex-end; gap: 4px; height: 26px; }
+  .eq-bar { width: 3px; height: 6px; border-radius: 2px; background: currentColor; opacity: 0.74; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ACT 1: 2026->2003 复古磁带倒带开场 -> 空教室 + 斜向三联分屏 (0.00 - 4.50) -->
+  <div id="act1" class="scene">
+    <img id="a1-bg" class="full-bleed" src="assets/scene0a_classroom.jpg" />
+    <div id="a1-split-wrap">
+      <div id="a1-p1" class="a1-panel" style="left:110px; width:520px; transform:skewX(-7deg);">
+        <img src="assets/scene0a_classroom.jpg" style="left:-140px; top:-260px; transform:skewX(7deg) scale(1.18);" />
+      </div>
+      <div id="a1-p2" class="a1-panel" style="left:695px; width:520px; transform:skewX(-7deg);">
+        <img src="assets/scene0a_classroom.jpg" style="left:-580px; top:-120px; transform:skewX(7deg) scale(1.12);" />
+      </div>
+      <div id="a1-p3" class="a1-panel" style="left:1280px; width:520px; transform:skewX(-7deg);">
+        <img src="assets/scene0a_classroom.jpg" style="left:-1180px; top:-160px; transform:skewX(7deg) scale(1.15);" />
+      </div>
+    </div>
+    <div id="a1-grad"></div>
+
+    <!-- 复古随身听透明磁带时光机 -->
+    <div id="cassette-overlay">
+      <div id="cassette-body">
+        <div class="cas-label">
+          <div>
+            <div class="serif-heavy" style="font-size:38px; color:#172B49; letter-spacing:0.22em;">晴天</div>
+            <div class="mono" style="font-size:11px; color:#556B8A; margin-top:4px;">JAY CHOU · YE HUI MEI · SIDE A</div>
+          </div>
+          <div class="mono" style="font-size:13px; color:#172B49; border:1.5px solid #172B49; padding:4px 10px;">C-60</div>
+        </div>
+        <div class="cas-window">
+          <svg width="78" height="78" viewBox="0 0 80 80">
+            <g id="cas-reel-l">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#E8C268" stroke-width="2.5" stroke-dasharray="10 6"/>
+              <circle cx="40" cy="40" r="14" fill="none" stroke="#FFF4D4" stroke-width="3"/>
+              <line x1="40" y1="10" x2="40" y2="70" stroke="#FFF4D4" stroke-width="2"/>
+              <line x1="10" y1="40" x2="70" y2="40" stroke="#FFF4D4" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="mono" style="font-size:11px; color:rgba(255,240,200,0.65);">TAPE REWIND</div>
+          <svg width="78" height="78" viewBox="0 0 80 80">
+            <g id="cas-reel-r">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="#E8C268" stroke-width="2.5" stroke-dasharray="10 6"/>
+              <circle cx="40" cy="40" r="14" fill="none" stroke="#FFF4D4" stroke-width="3"/>
+              <line x1="40" y1="10" x2="40" y2="70" stroke="#FFF4D4" stroke-width="2"/>
+              <line x1="10" y1="40" x2="70" y2="40" stroke="#FFF4D4" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div id="cas-year-bar" class="mono">
+        <span id="cas-status">◄◄ REW</span>
+        <span id="cas-year-num">2026</span>
+        <span style="opacity:0.7;">MEMORY TAPE</span>
+      </div>
+    </div>
+
+    <div id="a1-sub" class="cinema-sub">
+      <div id="a1-sub-cn" class="cinema-sub-cn serif-thin"></div>
+      <div id="a1-sub-en" class="cinema-sub-en mono"></div>
+    </div>
+  </div>
+
+  <!-- ACT 2: 纸飞机划过发光五线谱黑板 (4.50 - 8.00) -->
+  <div id="act2" class="scene">
+    <div id="a2-sun-slash"></div>
+    <div id="a2-board-frame"></div>
+    <svg id="a2-staff-svg" viewBox="0 0 1600 220">
+      <defs>
+        <filter id="noteGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g stroke="#FAF6E8" stroke-width="1.2" opacity="0.28">
+        <line x1="0" y1="60" x2="1600" y2="60" /><line x1="0" y1="84" x2="1600" y2="84" />
+        <line x1="0" y1="108" x2="1600" y2="108" /><line x1="0" y1="132" x2="1600" y2="132" />
+        <line x1="0" y1="156" x2="1600" y2="156" />
+      </g>
+      <text x="60" y="198" fill="#FAF6E8" font-family="CodeMono, monospace" font-size="16" letter-spacing="10" opacity="0.42">
+        RE  SO  SO  SI  DO  SI  LA  ·  SO  LA  SI  SI  SI  SI  LA  SI  LA  SO
+      </text>
+      <g id="a2-notes-group" filter="url(#noteGlow)"></g>
+    </svg>
+    <canvas id="a2-plane-canvas" width="1920" height="1080"></canvas>
+    <div id="a2-chalk-box">
+      <div id="a2-chalk-1" class="kaiti"></div>
+      <div id="a2-chalk-2" class="kaiti"></div>
+    </div>
+    <div id="a2-chalk-en" class="mono">THAT EMPTY CLASSROOM · WHY CAN I NO LONGER SEE YOU // ACT 02</div>
+  </div>
+
+  <!-- ACT 3: 雨夜水面涟漪 + 倒影字 (8.00 - 14.50) -->
+  <div id="act3" class="scene">
+    <canvas id="a3-water-canvas" width="1920" height="1080"></canvas>
+    <div id="a3-sub" class="cinema-sub">
+      <div id="a3-sub-cn" class="cinema-sub-cn serif-thin"></div>
+      <div id="a3-sub-en" class="cinema-sub-en mono"></div>
+    </div>
+    <div id="a3-reflect" class="cinema-sub-cn serif-thin"></div>
+  </div>
+
+  <!-- ACT 4: 夕阳走廊奔跑 + 监看特写窗 (14.50 - 21.80) -->
+  <div id="act4" class="scene">
+    <img id="a4-bg" class="full-bleed" src="assets/scene0b_running.jpg" />
+    <div id="a4-grad"></div>
+    <div id="a4-ghost" class="ghost-text ghost-text-light" style="right:-20px; bottom:30px; font-size:260px;">勇气我还留着</div>
+    <div id="a4-title-wrap">
+      <div id="a4-kicker" class="mono">ACT 04 // THE COURAGE I STILL KEEP</div>
+      <div id="a4-big" class="serif-heavy">没想到失去的勇气<br/>我还留着</div>
+    </div>
+    <div id="a4-inset-card">
+      <img src="assets/scene0b_running.jpg" />
+      <div id="a4-inset-tag" class="mono">REC · 04 // MOTION</div>
+    </div>
+  </div>
+
+  <!-- ACT 5: 3D 星河穿越 + 流星雨 (21.80 - 31.00) -->
+  <div id="act5" class="scene">
+    <canvas id="a5-sky-canvas" width="1920" height="1080"></canvas>
+    <div id="a5-ask-box">
+      <div id="a5-ask-1" class="serif-thin">好想再问一遍</div>
+      <div id="a5-ask-2" class="serif-heavy">你会等待还是离开</div>
+    </div>
+  </div>
+
+  <!-- ACT 6 (副歌1): 刮风这天 (31.00 - 36.95) -->
+  <div id="scene1" class="scene paper-grid">
+    <div id="s1-sunbeam"></div>
+    <div id="s1-ghost" class="ghost-text" style="left:640px; top:48px; font-size:320px;">刮风这天</div>
+    <div class="s1-vert-note sans-mid vertical-rl">二零零三 · 叶惠美 · 晴天</div>
+    <div id="s1-girl-wrap"><img id="s1-girl" src="assets/scene1_wind_clean.png" /></div>
+    <img id="s1-flower" src="assets/yellow_flower_clean.png" />
+    <div id="s1-navy" class="s1-navy-block"><span class="serif-heavy">刮</span><span class="serif-heavy">风</span></div>
+    <div id="s1-side" class="s1-side-title serif-heavy">这天</div>
+    <div id="s1-sub-box" class="s1-sub-box"><div id="s1-sub-text" class="s1-sub-text serif-thin">我试过握着你手</div></div>
+    <div id="s1-en" class="s1-en mono">ON THIS WINDY DAY, I TRIED TO HOLD YOUR HAND // 06</div>
+  </div>
+
+  <!-- ACT 7 (副歌2): 暴雨 + 远景闪电 (36.95 - 43.60) -->
+  <div id="scene2" class="scene">
+    <img id="s2-bg" class="full-bleed" src="assets/scene2_rain.jpg" />
+    <div id="s2-gradient"></div>
+    <div id="s2-lightning"></div>
+    <div id="s2-ghost" class="ghost-text ghost-text-light" style="left:-30px; top:110px; font-size:300px;">雨渐渐</div>
+    <div id="s2-impact-wrap"><div id="s2-impact-word" class="serif-heavy">但偏偏</div></div>
+    <div id="s2-rain-title" class="serif-heavy">雨<br/>渐渐</div>
+    <div id="s2-glass-bar">
+      <div id="s2-sub" class="serif-thin">大到我看你不见</div>
+      <div id="s2-en" class="mono">THE RAIN GREW SO HEAVY I LOST SIGHT OF YOU // 07</div>
+    </div>
+  </div>
+
+  <!-- ACT 8 (副歌3): 拍立得显影 + 复古邮戳 (43.60 - 50.60) -->
+  <div id="scene3" class="scene">
+    <div id="s3-ghost" class="ghost-text" style="right:40px; bottom:-40px; font-size:290px;">还要多久</div>
+    <div id="s3-title-vert" class="serif-heavy vertical-rl">还要多久</div>
+    <div id="s3-sub-wrap">
+      <div id="s3-sub-line"></div>
+      <div id="s3-sub-text" class="serif-thin">我才能<br/>在你身边</div>
+      <div id="s3-sub-en" class="mono">HOW MUCH LONGER UNTIL I CAN BE BY YOUR SIDE // 08</div>
+    </div>
+    <div id="s3-mini-photo" class="polaroid">
+      <div class="tape" style="top:-16px; left:100px; transform:rotate(4deg);"></div>
+      <img src="assets/yellow_flower.jpg" />
+      <div class="polaroid-caption mono" style="font-size:12px;"><span>YELLOW DAISY</span><span>08 / 13</span></div>
+    </div>
+    <div id="s3-main-photo" class="polaroid">
+      <div class="tape" style="top:-18px; left:420px; transform:rotate(-3deg);"></div>
+      <div id="s3-postmark" class="mono">
+        <span style="font-size:10px; letter-spacing:0.15em;">POSTMARK</span>
+        <span style="font-size:17px; font-weight:700; margin:4px 0; border-top:1px solid currentColor; border-bottom:1px solid currentColor; padding:2px 6px;">2003.07</span>
+        <span style="font-size:9px; letter-spacing:0.14em;">SUNNY DAY</span>
+      </div>
+      <img id="s3-dev-img" src="assets/scene3_window.jpg" />
+      <div class="polaroid-caption">
+        <span class="serif-thin" style="letter-spacing:0.25em;">教室窗外 · 消失的下雨天</span>
+        <span class="mono" style="font-size:12px;">RAINY CLASSROOM // 2003</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 9 (副歌4): 雨后彩虹日晕 + 液态金音波 (50.60 - 59.40) -->
+  <div id="scene4" class="scene">
+    <div id="s4-day-sky"></div>
+    <div id="s4-sky-glow"></div>
+    <div id="s4-rainbow-halo"></div>
+    <canvas id="s4-wave-canvas" width="1920" height="1080"></canvas>
+    <div id="s4-sun-core"></div>
+    <svg id="s4-orbit-svg" viewBox="0 0 700 700">
+      <defs>
+        <path id="orbitCircle1" d="M 350, 350 m -265, 0 a 265,265 0 1,1 530,0 a 265,265 0 1,1 -530,0" />
+        <path id="orbitCircle2" d="M 350, 350 m -312, 0 a 312,312 0 1,1 624,0 a 312,312 0 1,1 -624,0" />
+      </defs>
+      <circle cx="350" cy="350" r="245" fill="none" stroke="rgba(255,235,175,0.34)" stroke-width="1" stroke-dasharray="4 8" />
+      <circle cx="350" cy="350" r="292" fill="none" stroke="rgba(255,235,175,0.20)" stroke-width="1" />
+      <g id="s4-ring-1">
+        <text fill="rgba(255,244,204,0.88)" font-family="CodeMono, monospace" font-size="13" letter-spacing="6">
+          <textPath href="#orbitCircle1">UNTIL THE SUNNY DAY COMES AGAIN · JAY CHOU · SUNNY DAY · 2003 ·</textPath>
+        </text>
+      </g>
+      <g id="s4-ring-2">
+        <text fill="rgba(220,240,255,0.66)" font-family="CodeMono, monospace" font-size="11" letter-spacing="8">
+          <textPath href="#orbitCircle2">MAYBE I WILL FEEL A LITTLE BETTER · ACT 09 · LIGHT AFTER RAIN ·</textPath>
+        </text>
+      </g>
+    </svg>
+    <div id="s4-center-copy">
+      <div id="s4-top-tag" class="serif-thin">等到 —— 那天</div>
+      <div id="s4-hero" class="serif-heavy">放晴</div>
+    </div>
+    <div id="s4-second-line" class="serif-thin">也许我会比较好一点</div>
+    <div id="s4-bottom-en" class="mono">UNTIL THE DAY IT CLEARS UP · ACT 09</div>
+  </div>
+
+  <!-- ACT 10-11 (副歌5-6): 镂空「从前」穿屏 -> 双眸流光 -> 动态泪珠 (59.40 - 71.60) -->
+  <div id="scene56" class="scene">
+    <img id="s56-img-open" src="assets/scene5_eyes_open.jpg" />
+    <img id="s56-img-tear" src="assets/scene6_eyes_tear.jpg" />
+    <canvas id="s56-micro-canvas" width="1920" height="1080"></canvas>
+    <div id="s56-cinema-vignette"></div>
+    <svg id="s5-knockout-svg" viewBox="0 0 1920 1080">
+      <defs>
+        <mask id="cutoutMask">
+          <rect width="1920" height="1080" fill="white" />
+          <text id="s5-cutout-text" x="960" y="625" text-anchor="middle" font-family="SHSerifHeavy, serif" font-weight="900" font-size="380" letter-spacing="40" fill="black">从前</text>
+        </mask>
+      </defs>
+      <rect id="s5-cutout-bg" width="1920" height="1080" fill="#F6F3EB" mask="url(#cutoutMask)" />
+    </svg>
+    <div id="s56-sub-wrap" class="cinema-sub">
+      <div id="s56-sub-cn" class="cinema-sub-cn serif-thin"></div>
+      <div id="s56-sub-en" class="cinema-sub-en mono"></div>
+    </div>
+  </div>
+
+  <!-- ACT 12-13 (副歌7-8): 3D 35mm 回忆胶片 + 磁带停转彩蛋终幕 (71.60 - 91.00) -->
+  <div id="scene78" class="scene">
+    <div id="s78-ghost" class="ghost-text" style="left:80px; bottom:30px; font-size:280px;">多爱一天</div>
+    <div id="filmstrip-3d">
+      <div class="film-frame"><img src="assets/scene0a_classroom.jpg" /><span class="film-num">01A</span></div>
+      <div class="film-frame"><img src="assets/scene0b_running.jpg" /><span class="film-num">04A</span></div>
+      <div class="film-frame"><img src="assets/scene1_wind.jpg" /><span class="film-num">06A</span></div>
+      <div class="film-frame"><img src="assets/scene2_rain.jpg" /><span class="film-num">07A</span></div>
+      <div class="film-frame"><img src="assets/scene3_window.jpg" /><span class="film-num">08A</span></div>
+      <div class="film-frame"><img src="assets/scene5_eyes_open.jpg" /><span class="film-num">10A</span></div>
+      <div class="film-frame"><img src="assets/scene6_eyes_tear.jpg" /><span class="film-num">11A</span></div>
+      <div class="film-frame"><img src="assets/yellow_flower.jpg" /><span class="film-num">END</span></div>
+    </div>
+    <div id="s78-girl-wrap"><img id="s78-girl" src="assets/scene7_back_clean.png" /></div>
+    <div id="s7-copy">
+      <div id="s7-title-1" class="serif-heavy">好不容易</div>
+      <div id="s7-divider"></div>
+      <div id="s7-title-2" class="serif-thin">又能再多爱一天</div>
+      <div id="s7-tag" class="mono">AT LONG LAST, ONE MORE DAY TO LOVE YOU // 12</div>
+    </div>
+    <div id="s8-copy-box">
+      <div id="s8-line1" class="serif-thin">但故事的最后</div>
+      <div id="s8-line2" class="serif-heavy">你好像还是说了</div>
+      <div id="s8-en" class="mono">AT THE VERY END OF OUR STORY // 13</div>
+    </div>
+    <div id="s8-bye-stage">
+      <img id="s8-bye-flower" src="assets/yellow_flower_clean.png" style="width:168px; height:168px; object-fit:contain; margin-bottom:20px; opacity:0.95;" />
+      <div id="s8-bye-word" class="serif-heavy">拜拜</div>
+      <div id="s8-bye-sub" class="mono">AND AT THE END OF THE STORY, YOU STILL SAID GOODBYE</div>
+      <div id="s8-tape-stop" class="mono">
+        <span style="display:inline-block; width:8px; height:8px; background:#C94A4A;"></span>
+        <span>STOP · 2003 MEMORY TAPE · SIDE A FINISHED</span>
+      </div>
+      <div id="s8-end-card">
+        <div class="end-line"></div>
+        <span class="serif-thin">晴天 · 周杰伦</span>
+        <div class="end-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+  <div id="lb-top" class="letterbox-top"></div>
+  <div id="lb-bottom" class="letterbox-bottom"></div>
+  <canvas id="transition-canvas" width="1920" height="1080"></canvas>
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <div class="hud-top-left mono"><span class="hud-dot"></span><span>SUNNY DAY // 晴天 · ULTIMATE FINALE</span></div>
+    <div class="hud-top-right mono"><span id="hud-timecode">00:00.00</span> · <span>60FPS</span></div>
+    <div class="hud-bottom-left mono">
+      <span id="hud-chapter">ACT.01</span>
+      <div class="progress-track"><div id="hud-prog" class="progress-fill"></div></div>
+    </div>
+    <div id="hud-br" class="hud-bottom-right"></div>
+  </div>
+
+  <div id="intro-fade"></div>
+  <div id="outro-fade"></div>
+</div>
+
+<script>
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeOutExpo = x => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+const easeInOutCubic = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+window.__AUDIO_ENERGY__ = window.__AUDIO_ENERGY__ || [];
+function getSmoothEnergy(t) {
+  const arr = window.__AUDIO_ENERGY__;
+  if (!arr || !arr.length) return 0.45 + 0.15 * Math.sin(t * 4.0);
+  const idx = clamp(Math.floor(t * 60), 0, arr.length - 1);
+  let s = 0, c = 0;
+  for (let k = -7; k <= 7; k++) { s += arr[clamp(idx + k, 0, arr.length - 1)]; c++; }
+  return s / c;
+}
+
+const eqContainer = document.getElementById('hud-br');
+const eqBars = [];
+for (let i = 0; i < 16; i++) {
+  const b = document.createElement('div'); b.className = 'eq-bar';
+  eqContainer.appendChild(b); eqBars.push(b);
+}
+
+const NOTE_POS = [[180,144],[330,108],[480,108],[630,84],[780,72],[930,84],[1080,96],[1250,84],[1420,108]];
+const notesGroup = document.getElementById('a2-notes-group');
+const noteEls = NOTE_POS.map(([cx, cy]) => {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', '8');
+  c.setAttribute('fill', '#FFE699'); c.setAttribute('opacity', '0.25');
+  notesGroup.appendChild(c); return c;
+});
+
+function seeded(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453123; return x - Math.floor(x); }
+
+const RAIN = Array.from({ length: 165 }, (_, i) => ({
+  x: seeded(i * 3 + 1) * 2140 - 110, y: seeded(i * 3 + 2) * 1080,
+  len: 46 + seeded(i * 3 + 3) * 90, spd: 1050 + seeded(i * 3 + 4) * 800,
+  alpha: 0.14 + seeded(i * 3 + 5) * 0.34, w: 0.8 + seeded(i * 3 + 6) * 1.5
+}));
+const GLASS_DROPS = Array.from({ length: 24 }, (_, i) => ({
+  x: 80 + seeded(i * 4 + 71) * 1760, y: seeded(i * 4 + 72) * 1080,
+  r: 3 + seeded(i * 4 + 73) * 5, spd: 28 + seeded(i * 4 + 74) * 60, wobble: seeded(i * 4 + 75) * Math.PI * 2
+}));
+const PETALS = Array.from({ length: 56 }, (_, i) => ({
+  x: seeded(i * 5 + 11) * 1920, y: seeded(i * 5 + 12) * 1080,
+  r: 5 + seeded(i * 5 + 13) * 13, depth: seeded(i * 5 + 19),
+  vx: 130 + seeded(i * 5 + 14) * 240, vy: 28 + seeded(i * 5 + 15) * 80,
+  rot: seeded(i * 5 + 16) * Math.PI * 2, vrot: (seeded(i * 5 + 17) - 0.5) * 3.2, hue: 43 + seeded(i * 5 + 18) * 13
+}));
+const BOKEH = Array.from({ length: 44 }, (_, i) => ({
+  x: seeded(i * 7 + 21) * 1920, y: seeded(i * 7 + 22) * 1080,
+  r: 12 + seeded(i * 7 + 23) * 54, vy: 16 + seeded(i * 7 + 24) * 42,
+  phase: seeded(i * 7 + 25) * Math.PI * 2, alpha: 0.08 + seeded(i * 7 + 26) * 0.25
+}));
+const RIPPLES = Array.from({ length: 36 }, (_, i) => ({
+  x: 140 + seeded(i * 6 + 101) * 1640, y: 210 + seeded(i * 6 + 102) * 670,
+  period: 1.8 + seeded(i * 6 + 103) * 1.9, offset: seeded(i * 6 + 104) * 4.0, maxR: 95 + seeded(i * 6 + 105) * 155
+}));
+const WARP_STARS = Array.from({ length: 220 }, (_, i) => ({
+  x: (seeded(i * 4 + 301) - 0.5) * 2.2, y: (seeded(i * 4 + 302) - 0.5) * 1.4,
+  z: seeded(i * 4 + 303), hue: seeded(i * 4 + 304) > 0.65 ? '255, 228, 155' : '195, 226, 255'
+}));
+const METEORS = Array.from({ length: 6 }, (_, i) => ({
+  startT: 22.4 + i * 1.15, x0: 320 + seeded(i * 3 + 401) * 1280,
+  y0: 120 + seeded(i * 3 + 402) * 220, len: 260 + seeded(i * 3 + 403) * 180
+}));
+
+const planeCtx = document.getElementById('a2-plane-canvas').getContext('2d');
+const waterCtx = document.getElementById('a3-water-canvas').getContext('2d');
+const skyCtx = document.getElementById('a5-sky-canvas').getContext('2d');
+const waveCtx = document.getElementById('s4-wave-canvas').getContext('2d');
+const microCtx = document.getElementById('s56-micro-canvas').getContext('2d');
+const fxCtx = document.getElementById('fx-canvas').getContext('2d');
+const trCtx = document.getElementById('transition-canvas').getContext('2d');
+
+// ==================== 脑洞大招 ②: 纸飞机划过黑板点亮音符 ====================
+function drawPaperPlane(lt) {
+  planeCtx.clearRect(0, 0, 1920, 1080);
+  const p = clamp(lt / 3.15);
+  // 优雅贝塞尔飞行轨迹 (穿越五线谱!)
+  function pt(u) {
+    const x = lerp(120, 1820, u);
+    const y = 390 - Math.sin(u * Math.PI * 1.35) * 115 - u * 45;
+    return { x, y };
+  }
+  // 金色虚线尾迹 + 柔光流线
+  planeCtx.save();
+  planeCtx.strokeStyle = 'rgba(255, 232, 165, 0.58)';
+  planeCtx.lineWidth = 2.4;
+  planeCtx.setLineDash([10, 8]);
+  planeCtx.beginPath();
+  const steps = 60;
+  for (let i = 0; i <= steps; i++) {
+    const u = (i / steps) * p;
+    const pos = pt(u);
+    if (i === 0) planeCtx.moveTo(pos.x, pos.y);
+    else planeCtx.lineTo(pos.x, pos.y);
+  }
+  planeCtx.stroke();
+  planeCtx.setLineDash([]);
+
+  // 绘制折纸飞机主体
+  if (p > 0.01 && p < 0.99) {
+    const cur = pt(p), prev = pt(Math.max(0, p - 0.015));
+    const ang = Math.atan2(cur.y - prev.y, cur.x - prev.x);
+    planeCtx.translate(cur.x, cur.y);
+    planeCtx.rotate(ang);
+    // 飞机外翼 (暖白)
+    planeCtx.fillStyle = '#FFFDF5';
+    planeCtx.shadowColor = 'rgba(255, 224, 130, 0.75)';
+    planeCtx.shadowBlur = 18;
+    planeCtx.beginPath();
+    planeCtx.moveTo(28, 0); planeCtx.lineTo(-24, -18); planeCtx.lineTo(-14, 0); planeCtx.closePath();
+    planeCtx.fill();
+    // 飞机折痕内翼 (暖金阴影)
+    planeCtx.fillStyle = '#E8D8B2';
+    planeCtx.beginPath();
+    planeCtx.moveTo(28, 0); planeCtx.lineTo(-14, 0); planeCtx.lineTo(-22, 16); planeCtx.closePath();
+    planeCtx.fill();
+  }
+  planeCtx.restore();
+}
+
+// ==================== 脑洞大招 ④: 液态流光金色音波浪 (ACT 09) ====================
+function drawLiquidWaves(t, energy, clearP) {
+  waveCtx.clearRect(0, 0, 1920, 1080);
+  if (clearP < 0.02) return;
+  waveCtx.save();
+  waveCtx.globalCompositeOperation = 'screen';
+  const layers = [
+    { amp: 28, freq: 0.0042, spd: 2.2, yBase: 915, col: '255, 240, 190', a: 0.24 },
+    { amp: 22, freq: 0.0058, spd: -1.7, yBase: 940, col: '255, 215, 130', a: 0.28 },
+    { amp: 16, freq: 0.0075, spd: 2.9, yBase: 965, col: '255, 250, 230', a: 0.22 }
+  ];
+  for (const ly of layers) {
+    waveCtx.beginPath();
+    waveCtx.moveTo(0, 1080);
+    for (let x = 0; x <= 1920; x += 24) {
+      const env = Math.sin((x / 1920) * Math.PI);
+      const y = ly.yBase + Math.sin(x * ly.freq + t * ly.spd) * ly.amp * (0.65 + energy * 1.1) * env;
+      waveCtx.lineTo(x, y);
+    }
+    waveCtx.lineTo(1920, 1080);
+    waveCtx.closePath();
+    const g = waveCtx.createLinearGradient(0, ly.yBase - 40, 0, 1080);
+    g.addColorStop(0, `rgba(${ly.col}, ${ly.a * clearP})`);
+    g.addColorStop(1, `rgba(${ly.col}, 0)`);
+    waveCtx.fillStyle = g;
+    waveCtx.fill();
+  }
+  waveCtx.restore();
+}
+
+function drawWaterRipples(t, energy) {
+  waterCtx.clearRect(0, 0, 1920, 1080);
+  waterCtx.save(); waterCtx.globalCompositeOperation = 'screen';
+  for (const rf of [
+    { x: 380, y: 310, r: 240, col: '255, 200, 120', a: 0.14 },
+    { x: 960, y: 260, r: 320, col: '110, 190, 255', a: 0.22 },
+    { x: 1520, y: 360, r: 260, col: '255, 210, 135', a: 0.13 },
+    { x: 640, y: 740, r: 280, col: '95, 165, 250', a: 0.14 }
+  ]) {
+    const dx = Math.sin(t * 1.1 + rf.x) * 16;
+    const g = waterCtx.createRadialGradient(rf.x + dx, rf.y, 10, rf.x + dx, rf.y, rf.r);
+    g.addColorStop(0, `rgba(${rf.col}, ${rf.a * (0.85 + energy * 0.3)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    waterCtx.fillStyle = g; waterCtx.beginPath(); waterCtx.arc(rf.x + dx, rf.y, rf.r, 0, Math.PI * 2); waterCtx.fill();
+  }
+  waterCtx.restore();
+  waterCtx.save();
+  for (const rp of RIPPLES) {
+    const phase = ((t + rp.offset) % rp.period) / rp.period;
+    for (let ring = 0; ring < 3; ring++) {
+      const rpPhase = clamp(phase - ring * 0.11);
+      if (rpPhase <= 0) continue;
+      const rad = easeOutCubic(rpPhase) * rp.maxR;
+      const ra = (1 - rpPhase) * (1 - rpPhase) * (0.58 - ring * 0.15);
+      waterCtx.strokeStyle = `rgba(188, 226, 255, ${ra})`; waterCtx.lineWidth = 2.0 - ring * 0.45;
+      waterCtx.beginPath(); waterCtx.ellipse(rp.x, rp.y, rad, rad * 0.40, 0, 0, Math.PI * 2); waterCtx.stroke();
+    }
+    if (phase < 0.08) {
+      const sp = 1 - phase / 0.08;
+      waterCtx.fillStyle = `rgba(235, 248, 255, ${sp * 0.9})`;
+      waterCtx.beginPath(); waterCtx.arc(rp.x, rp.y - sp * 16, 3.2, 0, Math.PI * 2); waterCtx.fill();
+    }
+  }
+  waterCtx.restore();
+}
+
+function drawWarpStarfield(t, lt, energy) {
+  skyCtx.clearRect(0, 0, 1920, 1080);
+  const warp = easeInOutCubic((lt - 5.20) / 3.60);
+  const speed = 0.08 + warp * 0.95;
+  skyCtx.save(); skyCtx.translate(960, 540);
+  for (const s of WARP_STARS) {
+    const zCur = ((s.z - lt * speed * 0.38) % 1 + 1) % 1;
+    const zPrev = clamp(zCur + 0.015 + warp * 0.14, 0.01, 1);
+    const sx = (s.x / (zCur + 0.06)) * 680, sy = (s.y / (zCur + 0.06)) * 680;
+    const px = (s.x / (zPrev + 0.06)) * 680, py = (s.y / (zPrev + 0.06)) * 680;
+    const alpha = clamp((1 - zCur) * 1.15);
+    skyCtx.strokeStyle = `rgba(${s.hue}, ${alpha * (0.55 + warp * 0.45)})`;
+    skyCtx.lineWidth = (1 - zCur) * (1.8 + warp * 2.2);
+    skyCtx.beginPath(); skyCtx.moveTo(px, py); skyCtx.lineTo(sx, sy); skyCtx.stroke();
+  }
+  skyCtx.restore();
+  skyCtx.save(); skyCtx.globalCompositeOperation = 'screen';
+  for (const m of METEORS) {
+    const mt = t - m.startT; if (mt < 0 || mt > 0.95) continue;
+    const p = easeOutCubic(mt / 0.95), x = m.x0 + p * 540, y = m.y0 + p * 260, a = Math.sin(p * Math.PI);
+    const g = skyCtx.createLinearGradient(x - m.len, y - m.len * 0.48, x, y);
+    g.addColorStop(0, 'rgba(255, 240, 190, 0)'); g.addColorStop(1, `rgba(255, 250, 225, ${0.95 * a})`);
+    skyCtx.strokeStyle = g; skyCtx.lineWidth = 3.2; skyCtx.lineCap = 'round';
+    skyCtx.beginPath(); skyCtx.moveTo(x - m.len, y - m.len * 0.48); skyCtx.lineTo(x, y); skyCtx.stroke();
+    skyCtx.fillStyle = `rgba(255, 255, 245, ${a})`;
+    skyCtx.beginPath(); skyCtx.arc(x, y, 4.5, 0, Math.PI * 2); skyCtx.fill();
+  }
+  skyCtx.restore();
+  if (warp > 0.05) {
+    skyCtx.save(); skyCtx.translate(960, 540);
+    const coreR = 70 + warp * 360 + energy * 45;
+    const g = skyCtx.createRadialGradient(0, 0, 0, 0, 0, coreR);
+    g.addColorStop(0, `rgba(255, 252, 238, ${warp * 0.94})`);
+    g.addColorStop(0.42, `rgba(255, 215, 125, ${warp * 0.56})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    skyCtx.fillStyle = g; skyCtx.beginPath(); skyCtx.arc(0, 0, coreR, 0, Math.PI * 2); skyCtx.fill();
+    skyCtx.restore();
+  }
+}
+
+function drawEyeMicroAnim(t) {
+  microCtx.clearRect(0, 0, 1920, 1080);
+  if (t >= 60.50 && t <= 65.20) {
+    const fade = clamp((t - 60.50) / 0.6) * (t > 64.5 ? 1 - clamp((t - 64.5) / 0.7) : 1);
+    const pulse = 0.55 + 0.45 * Math.sin(t * 3.6);
+    microCtx.save(); microCtx.globalCompositeOperation = 'screen';
+    for (const g of [{ x: 645, y: 545, r: 44 * (0.9 + pulse * 0.25) }, { x: 1445, y: 605, r: 36 * (0.9 + pulse * 0.25) }]) {
+      const rg = microCtx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r);
+      rg.addColorStop(0, `rgba(255, 253, 240, ${0.44 * fade * pulse})`);
+      rg.addColorStop(0.4, `rgba(180, 225, 255, ${0.18 * fade * pulse})`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      microCtx.fillStyle = rg; microCtx.beginPath(); microCtx.arc(g.x, g.y, g.r, 0, Math.PI * 2); microCtx.fill();
+    }
+    microCtx.restore();
+  }
+  if (t >= 66.20 && t <= 71.40) {
+    const p = clamp((t - 66.20) / 4.80), ep = p * p * 0.55 + p * 0.45;
+    const startX = 635, startY = 638, curX = startX + Math.sin(ep * 2.5) * 6 + ep * 12, curY = startY + ep * 290;
+    const fade = p > 0.85 ? 1 - (p - 0.85) / 0.15 : clamp(p / 0.12);
+    microCtx.save();
+    const tg = microCtx.createLinearGradient(startX, startY, curX, curY);
+    tg.addColorStop(0, 'rgba(220, 240, 255, 0)'); tg.addColorStop(0.7, `rgba(215, 238, 255, ${0.28 * fade})`);
+    tg.addColorStop(1, `rgba(245, 252, 255, ${0.65 * fade})`);
+    microCtx.strokeStyle = tg; microCtx.lineWidth = 4.5; microCtx.lineCap = 'round';
+    microCtx.beginPath(); microCtx.moveTo(startX, startY); microCtx.quadraticCurveTo(startX + 4, (startY + curY) * 0.5, curX, curY); microCtx.stroke();
+    const dg = microCtx.createRadialGradient(curX - 2, curY - 3, 1, curX, curY, 11);
+    dg.addColorStop(0, `rgba(255, 255, 255, ${0.94 * fade})`); dg.addColorStop(0.55, `rgba(195, 228, 255, ${0.55 * fade})`);
+    dg.addColorStop(1, `rgba(140, 185, 235, ${0.15 * fade})`);
+    microCtx.fillStyle = dg; microCtx.beginPath(); microCtx.ellipse(curX, curY, 7.5, 11.5, 0.04, 0, Math.PI * 2); microCtx.fill();
+    microCtx.restore();
+  }
+}
+
+function drawFX(t, opts, energy) {
+  fxCtx.clearRect(0, 0, 1920, 1080);
+  if (opts.godRays) {
+    fxCtx.save(); fxCtx.globalCompositeOperation = 'screen'; fxCtx.filter = 'blur(34px)';
+    for (let i = 0; i < 4; i++) {
+      const baseX = 180 + i * 440 + Math.sin(t * 0.42 + i * 1.3) * 65, w = 155 + (i % 2) * 85;
+      const alpha = (opts.godRayAlpha || 0.14) * (0.78 + 0.22 * Math.sin(t * 1.0 + i) + energy * 0.14);
+      const grad = fxCtx.createLinearGradient(baseX, 0, baseX + 420, 1080);
+      grad.addColorStop(0, `rgba(255, 236, 175, ${alpha})`); grad.addColorStop(0.65, `rgba(255, 224, 140, ${alpha * 0.42})`); grad.addColorStop(1, 'rgba(255, 220, 130, 0)');
+      fxCtx.fillStyle = grad; fxCtx.beginPath();
+      fxCtx.moveTo(baseX, -40); fxCtx.lineTo(baseX + w, -40); fxCtx.lineTo(baseX + w + 460, 1120); fxCtx.lineTo(baseX + 360, 1120);
+      fxCtx.closePath(); fxCtx.fill();
+    }
+    fxCtx.filter = 'none'; fxCtx.restore();
+  }
+  if (opts.rain) {
+    fxCtx.save(); fxCtx.lineCap = 'round';
+    for (const r of RAIN) {
+      const yy = (r.y + t * r.spd) % 1260 - 120, xx = (r.x - t * r.spd * 0.19 + 4400) % 2140 - 110;
+      fxCtx.strokeStyle = `rgba(198, 226, 255, ${r.alpha * (0.88 + energy * 0.22)})`; fxCtx.lineWidth = r.w;
+      fxCtx.beginPath(); fxCtx.moveTo(xx, yy); fxCtx.lineTo(xx - r.len * 0.19, yy + r.len); fxCtx.stroke();
+    }
+    if (opts.glassDrops) {
+      for (const d of GLASS_DROPS) {
+        const yy = (d.y + t * d.spd) % 1160 - 40, xx = d.x + Math.sin(yy * 0.025 + d.wobble) * 4;
+        const tg = fxCtx.createLinearGradient(xx, yy - 42, xx, yy);
+        tg.addColorStop(0, 'rgba(210, 234, 255, 0)'); tg.addColorStop(1, 'rgba(220, 240, 255, 0.22)');
+        fxCtx.strokeStyle = tg; fxCtx.lineWidth = d.r * 0.62;
+        fxCtx.beginPath(); fxCtx.moveTo(xx, yy - 42); fxCtx.lineTo(xx, yy); fxCtx.stroke();
+        fxCtx.fillStyle = 'rgba(235, 246, 255, 0.40)';
+        fxCtx.beginPath(); fxCtx.ellipse(xx, yy, d.r * 0.72, d.r * 1.12, 0, 0, Math.PI * 2); fxCtx.fill();
+      }
+    }
+    fxCtx.restore();
+  }
+  if (opts.radialViz > 0.01) {
+    fxCtx.save(); fxCtx.translate(960, opts.radialY || 496);
+    const bars = 72, baseR = opts.radialR || 220, arr = window.__AUDIO_ENERGY__, baseIdx = Math.floor(t * 60);
+    for (let i = 0; i < bars; i++) {
+      const ang = (i / bars) * Math.PI * 2 + t * 0.16;
+      const sample = arr.length ? arr[clamp(baseIdx - (i % 16), 0, arr.length - 1)] : energy;
+      const wave = 0.42 + 0.58 * Math.abs(Math.sin(i * 0.55 + t * 5.2));
+      const len = (14 + 62 * sample * wave) * opts.radialViz;
+      fxCtx.strokeStyle = `rgba(255, 240, 185, ${0.64 * opts.radialViz})`; fxCtx.lineWidth = 2.2;
+      fxCtx.beginPath(); fxCtx.moveTo(Math.cos(ang) * baseR, Math.sin(ang) * baseR);
+      fxCtx.lineTo(Math.cos(ang) * (baseR + len), Math.sin(ang) * (baseR + len)); fxCtx.stroke();
+    }
+    fxCtx.restore();
+  }
+  if (opts.bokeh) {
+    fxCtx.save(); fxCtx.globalCompositeOperation = opts.bokehScreen ? 'screen' : 'source-over';
+    for (const b of BOKEH) {
+      const yy = ((b.y - t * b.vy) % 1200 + 1200) % 1200 - 60, xx = b.x + Math.sin(t * 0.85 + b.phase) * 28;
+      const pulse = 0.75 + 0.25 * Math.sin(t * 2.1 + b.phase) + energy * 0.18, rad = b.r * (opts.bokehScale || 1.0);
+      const grad = fxCtx.createRadialGradient(xx, yy, 0, xx, yy, rad), col = opts.bokehColor || '255, 232, 160';
+      grad.addColorStop(0, `rgba(${col}, ${b.alpha * pulse})`); grad.addColorStop(1, `rgba(${col}, 0)`);
+      fxCtx.fillStyle = grad; fxCtx.beginPath(); fxCtx.arc(xx, yy, rad, 0, Math.PI * 2); fxCtx.fill();
+    }
+    fxCtx.restore();
+  }
+  if (opts.petals) {
+    fxCtx.save();
+    const spd = opts.petalSpeed || 1.0, count = opts.petalCount || 36;
+    for (let i = 0; i < count; i++) {
+      const p = PETALS[i], depthMul = p.depth > 0.78 ? 2.0 : 1.0;
+      const xx = ((p.x + t * p.vx * spd * depthMul) % 2160 + 2160) % 2160 - 120;
+      const yy = ((p.y + t * p.vy * spd * depthMul + Math.sin(t * 2.0 + i) * 22) % 1220 + 1220) % 1220 - 70;
+      fxCtx.save(); fxCtx.translate(xx, yy); fxCtx.rotate(p.rot + t * p.vrot);
+      const rad = p.r * (p.depth > 0.78 ? 1.5 : 0.88);
+      fxCtx.fillStyle = `hsla(${p.hue}, 94%, 68%, ${p.depth > 0.78 ? 0.50 : 0.84})`;
+      fxCtx.beginPath(); fxCtx.ellipse(0, 0, rad, rad * 0.45, 0, 0, Math.PI * 2); fxCtx.fill();
+      fxCtx.restore();
+    }
+    fxCtx.restore();
+  }
+  if (opts.flare > 0.01) {
+    fxCtx.save(); fxCtx.globalCompositeOperation = 'screen';
+    const fy = opts.flareY || 460, fx = opts.flareX || 960, col = opts.flareColor || '130, 195, 255';
+    const grad = fxCtx.createLinearGradient(0, fy, 1920, fy);
+    grad.addColorStop(0, `rgba(${col}, 0)`); grad.addColorStop(clamp(fx / 1920 - 0.35, 0, 1), `rgba(${col}, ${0.14 * opts.flare})`);
+    grad.addColorStop(clamp(fx / 1920, 0, 1), `rgba(255, 252, 240, ${0.58 * opts.flare})`);
+    grad.addColorStop(clamp(fx / 1920 + 0.35, 0, 1), `rgba(${col}, ${0.14 * opts.flare})`); grad.addColorStop(1, `rgba(${col}, 0)`);
+    fxCtx.fillStyle = grad; fxCtx.fillRect(0, fy - 3, 1920, 6); fxCtx.restore();
+  }
+}
+
+// ==================== 转场器 (含光学玻璃三棱镜色散切幕!) ====================
+function drawTransitions(t) {
+  trCtx.clearRect(0, 0, 1920, 1080);
+  function lightLeak(t0, dur, cA = '255, 198, 105', cB = '255, 125, 75') {
+    if (t < t0 || t > t0 + dur) return;
+    const p = (t - t0) / dur, a = Math.sin(p * Math.PI), cx = lerp(-300, 2220, easeInOutCubic(p));
+    trCtx.save(); trCtx.globalCompositeOperation = 'screen';
+    const g = trCtx.createRadialGradient(cx, 540, 40, cx, 540, 950);
+    g.addColorStop(0, `rgba(255, 248, 228, ${0.88 * a})`); g.addColorStop(0.38, `rgba(${cA}, ${0.65 * a})`);
+    g.addColorStop(0.72, `rgba(${cB}, ${0.32 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    trCtx.fillStyle = g; trCtx.fillRect(0, 0, 1920, 1080); trCtx.restore();
+  }
+  lightLeak(4.10, 0.85);
+  lightLeak(14.10, 0.85, '255, 215, 130', '255, 160, 90');
+  lightLeak(71.15, 0.95, '255, 215, 130', '255, 165, 95');
+
+  function breatheDissolve(t0, dur, color = '8, 14, 26', maxA = 0.92) {
+    if (t < t0 || t > t0 + dur) return;
+    const p = (t - t0) / dur;
+    trCtx.fillStyle = `rgba(${color}, ${Math.sin(p * Math.PI) * maxA})`;
+    trCtx.fillRect(0, 0, 1920, 1080);
+  }
+  breatheDissolve(7.60, 0.85, '8, 18, 34', 0.94);
+  breatheDissolve(21.40, 0.85, '7, 14, 28', 0.94);
+  breatheDissolve(30.55, 0.90, '252, 248, 236', 0.96);
+
+  // 脑洞大招 ③: 光学三棱镜彩虹折射切幕 (ACT 07 -> ACT 08, 43.15 - 44.05)
+  if (t >= 43.15 && t <= 44.05) {
+    const p = (t - 43.15) / 0.90, x = lerp(-400, 2350, easeInOutCubic(p)), a = Math.sin(p * Math.PI);
+    trCtx.save(); trCtx.globalCompositeOperation = 'screen';
+    const bands = [
+      { dx: -90, col: '255, 110, 140' }, { dx: -30, col: '255, 215, 110' },
+      { dx: 30, col: '130, 225, 255' }, { dx: 90, col: '175, 145, 255' }
+    ];
+    for (const b of bands) {
+      const g = trCtx.createLinearGradient(x + b.dx - 160, 0, x + b.dx + 160, 1080);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(0.5, `rgba(${b.col}, ${0.58 * a})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      trCtx.fillStyle = g; trCtx.fillRect(0, 0, 1920, 1080);
+    }
+    trCtx.restore();
+    // 叠加轻微柔白显影底
+    trCtx.fillStyle = `rgba(246, 249, 255, ${a * 0.72})`;
+    trCtx.fillRect(0, 0, 1920, 1080);
+  }
+
+  if (t >= 36.58 && t <= 37.32) {
+    const p = (t - 36.58) / 0.74, xPos = lerp(-600, 2600, easeInOutCubic(p));
+    trCtx.save(); trCtx.fillStyle = '#09162A';
+    trCtx.beginPath(); trCtx.moveTo(xPos - 850, 0); trCtx.lineTo(xPos + 260, 0); trCtx.lineTo(xPos - 120, 1080); trCtx.lineTo(xPos - 1230, 1080); trCtx.closePath(); trCtx.fill();
+    trCtx.strokeStyle = 'rgba(130, 198, 255, 0.75)'; trCtx.lineWidth = 5;
+    trCtx.beginPath(); trCtx.moveTo(xPos + 260, 0); trCtx.lineTo(xPos - 120, 1080); trCtx.stroke(); trCtx.restore();
+  }
+
+  function irisBloom(t0, dur, col = '255, 224, 130') {
+    if (t < t0 || t > t0 + dur) return;
+    const p = (t - t0) / dur, rad = lerp(24, 1480, easeOutExpo(p)), alpha = (1 - p) * 0.86;
+    trCtx.save(); trCtx.globalCompositeOperation = 'screen';
+    const g = trCtx.createRadialGradient(960, 496, Math.max(1, rad * 0.45), 960, 496, rad);
+    g.addColorStop(0, `rgba(255, 253, 240, ${alpha})`); g.addColorStop(0.55, `rgba(${col}, ${alpha * 0.72})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    trCtx.fillStyle = g; trCtx.fillRect(0, 0, 1920, 1080); trCtx.restore();
+  }
+  irisBloom(50.25, 0.85, '255, 212, 105');
+  irisBloom(54.45, 1.00, '255, 236, 175');
+}
+
+function renderFocusText(node, text, localT, totalDur = 0.85) {
+  node.innerHTML = '';
+  [...text].forEach((ch, idx) => {
+    const span = document.createElement('span'); span.className = 'char-span';
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    const p = easeOutCubic((localT - idx * 0.045) / (totalDur * 0.65)), blur = (1 - p) * 9;
+    span.style.opacity = String(p); span.style.transform = `translateY(${(1 - p) * 16}px)`;
+    span.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : 'none';
+    node.appendChild(span);
+  });
+}
+
+function renderWindText(node, text, scatter) {
+  node.innerHTML = '';
+  [...text].forEach((ch, idx) => {
+    const span = document.createElement('span'); span.className = 'char-span';
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    const p = clamp((scatter - idx * 0.038) / 0.55), ep = p * p;
+    span.style.transform = `translate(${ep * (65 + seeded(idx * 9) * 130)}px, ${-ep * (24 + seeded(idx * 9 + 1) * 68)}px) rotate(${ep * (seeded(idx * 9 + 2) - 0.35) * 28}deg)`;
+    span.style.opacity = String(1 - ep * 0.88);
+    if (ep > 0.05) span.style.filter = `blur(${(ep * 6).toFixed(1)}px)`;
+    node.appendChild(span);
+  });
+}
+
+const el = id => document.getElementById(id);
+const allScenes = ['act1', 'act2', 'act3', 'act4', 'act5', 'scene1', 'scene2', 'scene3', 'scene4', 'scene56', 'scene78'].map(el);
+function showOnly(id) { for (const s of allScenes) s.style.opacity = (s.id === id) ? '1' : '0'; }
+
+// ==================== 压轴收官主渲染器 (91.0s) ====================
+window.renderAt = function(t) {
+  const T_TOTAL = 91.0;
+  const energy = getSmoothEnergy(t);
+
+  const mm = String(Math.floor(t / 60)).padStart(2, '0');
+  const ss = String(Math.floor(t % 60)).padStart(2, '0');
+  const cs = String(Math.floor((t % 1) * 100)).padStart(2, '0');
+  el('hud-timecode').textContent = `${mm}:${ss}.${cs}`;
+  el('hud-prog').style.width = `${clamp(t / T_TOTAL) * 100}%`;
+  for (let i = 0; i < eqBars.length; i++) {
+    const wave = 0.32 + 0.68 * Math.abs(Math.sin(t * (4.8 + i * 0.38) + i * 0.85));
+    eqBars[i].style.height = `${Math.max(4, Math.round(4 + 22 * energy * wave))}px`;
+  }
+
+  el('lb-top').style.height = '0px'; el('lb-bottom').style.height = '0px';
+  el('intro-fade').style.opacity = t < 0.35 ? String(1 - easeOutCubic(t / 0.35)) : '0';
+  el('outro-fade').style.opacity = '0';
+
+  let darkHud = true, chapter = 'ACT.01', fx = {};
+
+  // -------------------- ACT 01: 2026->2003 复古磁带时光机 -> 空教室三联斜切分屏 (0.00 - 4.50) --------------------
+  if (t < 4.50) {
+    showOnly('act1');
+    darkHud = true; chapter = 'ACT.01 // 2003 TAPE';
+    el('lb-top').style.height = '112px'; el('lb-bottom').style.height = '112px';
+    const p = t / 4.50;
+    el('a1-bg').style.transform = `translate(${lerp(130, -30, easeInOutCubic(p))}px, ${lerp(-100, 12, easeInOutCubic(p))}px) scale(${lerp(1.24, 1.04, easeInOutCubic(p))})`;
+
+    // 0.00 - 1.50s: 2026 倒带回 2003，1.05s 按下 PLAY，1.50s 淡出进入空教室！
+    if (t < 1.55) {
+      const fadeOut = t > 1.15 ? 1 - easeInOutCubic((t - 1.15) / 0.40) : 1;
+      el('cassette-overlay').style.opacity = String(fadeOut);
+      el('cassette-body').style.transform = `scale(${t > 1.15 ? lerp(1.0, 1.14, (t - 1.15) / 0.40) : 1.0})`;
+      const rewP = easeOutCubic(clamp(t / 1.02));
+      const yr = Math.round(lerp(2026, 2003, rewP));
+      el('cas-year-num').textContent = String(yr);
+      el('cas-status').textContent = t < 1.02 ? '◄◄ REW' : '▶ PLAY';
+      const spin = t < 1.02 ? -t * 720 : (t - 1.02) * 140;
+      el('cas-reel-l').setAttribute('transform', `rotate(${spin} 40 40)`);
+      el('cas-reel-r').setAttribute('transform', `rotate(${spin} 40 40)`);
+      el('a1-sub').style.opacity = '0';
+      el('a1-split-wrap').style.opacity = '0';
+    } else {
+      el('cassette-overlay').style.opacity = '0';
+      el('a1-sub').style.opacity = '1';
+      if (t >= 2.80) {
+        const sp = easeOutExpo((t - 2.80) / 0.65);
+        el('a1-split-wrap').style.opacity = String(sp);
+        el('a1-p1').style.transform = `skewX(-7deg) translateY(${(1 - sp) * 120 - (t - 2.80) * 14}px)`;
+        el('a1-p2').style.transform = `skewX(-7deg) translateY(${(1 - sp) * -120 + (t - 2.80) * 14}px)`;
+        el('a1-p3').style.transform = `skewX(-7deg) translateY(${(1 - sp) * 120 - (t - 2.80) * 14}px)`;
+      } else { el('a1-split-wrap').style.opacity = '0'; }
+
+      if (t < 2.85) {
+        renderFocusText(el('a1-sub-cn'), '为你翘课的那一天', t - 1.45, 0.85);
+        el('a1-sub-en').textContent = 'THE DAY I SKIPPED CLASS FOR YOU // 01';
+      } else {
+        renderFocusText(el('a1-sub-cn'), '花落的那一天', t - 2.85, 0.78);
+        el('a1-sub-en').textContent = 'THE DAY THE PETALS FELL // 01';
+      }
+    }
+    fx = { godRays: true, godRayAlpha: 0.16, bokeh: true, bokehScreen: true, bokehColor: '255, 232, 165', petals: true, petalCount: 22, petalSpeed: 0.65, flare: 0.25, flareX: 480, flareY: 360, flareColor: '255, 215, 130' };
+  }
+
+  // -------------------- ACT 02: 纸飞机划过发光五线谱黑板 (4.50 - 8.00) --------------------
+  else if (t < 8.00) {
+    showOnly('act2');
+    darkHud = true; chapter = 'ACT.02 // PAPER PLANE';
+    el('lb-top').style.height = '112px'; el('lb-bottom').style.height = '112px';
+    const lt = t - 4.50;
+    drawPaperPlane(lt);
+    noteEls.forEach((n, idx) => {
+      const active = easeOutCubic((lt - idx * 0.30) / 0.40);
+      n.setAttribute('opacity', String(0.22 + active * 0.78));
+      n.setAttribute('r', String(7 + active * 4.8));
+    });
+    renderFocusText(el('a2-chalk-1'), '教室的那一间', lt - 0.10, 0.90);
+    if (lt > 1.55) {
+      el('a2-chalk-2').style.opacity = '1';
+      renderFocusText(el('a2-chalk-2'), '我怎么看不见', lt - 1.55, 0.85);
+    } else { el('a2-chalk-2').style.opacity = '0'; }
+    fx = { godRays: true, godRayAlpha: 0.11, bokeh: true, bokehScreen: true, bokehColor: '255, 242, 200', bokehScale: 0.55 };
+  }
+
+  // -------------------- ACT 03: 雨夜水面涟漪 + 倒影字 (8.00 - 14.50) --------------------
+  else if (t < 14.50) {
+    showOnly('act3');
+    darkHud = true; chapter = 'ACT.03 // RAIN RIPPLES';
+    el('lb-top').style.height = '112px'; el('lb-bottom').style.height = '112px';
+    const lt = t - 8.00;
+    drawWaterRipples(t, energy);
+    if (lt < 3.15) {
+      renderFocusText(el('a3-sub-cn'), '消失的下雨天', lt - 0.15, 0.85);
+      el('a3-sub-en').textContent = 'THE RAINY DAY THAT FADED AWAY // 03';
+      el('a3-reflect').textContent = '消失的下雨天';
+    } else {
+      renderFocusText(el('a3-sub-cn'), '我好想再淋一遍', lt - 3.15, 0.85);
+      el('a3-sub-en').textContent = 'HOW I WISH TO STAND IN THAT RAIN ONCE MORE // 03';
+      el('a3-reflect').textContent = '我好想再淋一遍';
+    }
+    fx = { rain: true, glassDrops: false, flare: 0.24 + energy * 0.15, flareX: 960, flareY: 320, flareColor: '125, 195, 255' };
+  }
+
+  // -------------------- ACT 04: 夕阳走廊奔跑 + 监看窗 (14.50 - 21.80) --------------------
+  else if (t < 21.80) {
+    showOnly('act4');
+    darkHud = true; chapter = 'ACT.04 // COURAGE';
+    el('lb-top').style.height = '76px'; el('lb-bottom').style.height = '76px';
+    const lt = t - 14.50, p = lt / 7.30;
+    el('a4-bg').style.transform = `translate(${lerp(55, -80, easeInOutCubic(p))}px, 0px) scale(${lerp(1.04, 1.22, easeInOutCubic(p))})`;
+    const pTxt = easeOutExpo((lt - 0.25) / 0.90);
+    el('a4-title-wrap').style.opacity = String(pTxt); el('a4-title-wrap').style.transform = `translateX(${(1 - pTxt) * -65}px)`;
+    el('a4-ghost').style.transform = `translateX(${-p * 140}px)`;
+    const pCard = easeOutExpo((lt - 1.95) / 0.85);
+    el('a4-inset-card').style.opacity = String(pCard); el('a4-inset-card').style.transform = `translateY(${(1 - pCard) * 55}px)`;
+    fx = { godRays: true, godRayAlpha: 0.18, petals: true, petalCount: 54, petalSpeed: 2.1, bokeh: true, bokehScreen: true, bokehColor: '255, 224, 140', flare: 0.42 + energy * 0.20, flareX: 520 + p * 680, flareY: 340, flareColor: '255, 205, 110' };
+  }
+
+  // -------------------- ACT 05: 3D 星河穿越 + 流星雨 (21.80 - 31.00) --------------------
+  else if (t < 31.00) {
+    showOnly('act5');
+    darkHud = true; chapter = 'ACT.05 // STARFIELD';
+    el('lb-top').style.height = '112px'; el('lb-bottom').style.height = '112px';
+    const lt = t - 21.80;
+    drawWarpStarfield(t, lt, energy);
+    const fadeOutAsk = lt > 5.10 ? 1 - easeInOutCubic((lt - 5.10) / 0.70) : 1;
+    el('a5-ask-box').style.opacity = String(fadeOutAsk);
+    const p1 = easeOutCubic((lt - 0.25) / 0.85), p2 = easeOutExpo((lt - 2.30) / 0.95);
+    el('a5-ask-1').style.opacity = String(p1); el('a5-ask-1').style.transform = `translateY(${(1 - p1) * 24}px)`;
+    el('a5-ask-2').style.opacity = String(p2); el('a5-ask-2').style.transform = `scale(${1.14 - p2 * 0.14})`;
+    const gatherViz = easeInOutCubic((lt - 5.30) / 2.20);
+    fx = { radialViz: gatherViz * 0.88, radialY: 540, radialR: lerp(235, 145, gatherViz), flare: 0.26 + gatherViz * 0.48, flareX: 960, flareY: 540, flareColor: '255, 226, 155' };
+  }
+
+  // -------------------- ACT 06 (副歌1): 刮风这天 (31.00 - 36.95) --------------------
+  else if (t < 36.95) {
+    showOnly('scene1');
+    darkHud = false; chapter = 'ACT.06 // WINDY DAY';
+    const lt = t - 31.00, p = lt / 5.95, pIn = easeOutExpo(lt / 0.90), pSub = easeOutCubic((lt - 2.35) / 0.85);
+    el('s1-girl-wrap').style.transform = `translate3d(${(1 - pIn) * -28}px, ${(1 - pIn) * 34}px, 0) scale(${1.0 + p * 0.042})`;
+    el('s1-girl-wrap').style.opacity = String(clamp(lt / 0.4));
+    el('s1-ghost').style.transform = `translateX(${-p * 85}px)`;
+    el('s1-navy').style.transform = `translateY(${(1 - easeOutExpo((lt - 0.12) / 0.72)) * 75}px)`; el('s1-navy').style.opacity = String(clamp((lt - 0.1) / 0.3));
+    el('s1-side').style.transform = `translateX(${(1 - easeOutExpo((lt - 0.32) / 0.72)) * 65}px)`; el('s1-side').style.opacity = String(clamp((lt - 0.28) / 0.3));
+    el('s1-sub-box').style.transform = `translateX(${(1 - pSub) * 48}px)`; el('s1-sub-box').style.opacity = String(pSub);
+    el('s1-en').style.opacity = String(pSub * 0.85);
+    el('s1-flower').style.transform = `rotate(${Math.sin(lt * 1.4) * 4.5}deg) scale(${0.96 + p * 0.05})`;
+    fx = { godRays: true, godRayAlpha: 0.13, petals: true, petalCount: 24, petalSpeed: 1.15, bokeh: true, bokehColor: '235, 195, 88', bokehScale: 0.6 };
+  }
+
+  // -------------------- ACT 07 (副歌2): 暴雨 + 远景闪电 (36.95 - 43.60) --------------------
+  else if (t < 43.60) {
+    showOnly('scene2');
+    darkHud = true; chapter = 'ACT.07 // HEAVY RAIN';
+    const lt = t - 36.95, p = lt / 6.65;
+    el('s2-bg').style.transform = `scale(${1.10 - p * 0.07}) translateX(${-p * 30}px)`;
+    el('s2-ghost').style.transform = `translateX(${p * 95}px)`;
+    const flash1 = Math.exp(-Math.pow((lt - 1.55) / 0.14, 2)) * 0.75;
+    const flash2 = Math.exp(-Math.pow((lt - 4.25) / 0.16, 2)) * 0.60;
+    el('s2-lightning').style.opacity = String(Math.max(flash1, flash2));
+    if (lt < 1.65) {
+      const pi = easeOutExpo(lt / 0.42), po = lt > 1.22 ? 1 - easeInOutCubic((lt - 1.22) / 0.42) : 1;
+      el('s2-impact-wrap').style.opacity = String(po);
+      el('s2-impact-word').style.transform = `scale(${1.34 - pi * 0.34 + (1 - po) * 0.16})`;
+    } else { el('s2-impact-wrap').style.opacity = '0'; }
+    const pr = easeOutExpo((lt - 1.42) / 0.72), ps = easeOutExpo((lt - 3.00) / 0.75);
+    el('s2-rain-title').style.opacity = String(pr); el('s2-rain-title').style.transform = `translateY(${(1 - pr) * 52}px)`;
+    el('s2-glass-bar').style.opacity = String(ps); el('s2-glass-bar').style.transform = `translateX(${(1 - ps) * -55}px)`;
+    fx = { rain: true, glassDrops: true, flare: 0.28 + energy * 0.18 + flash1 * 0.6, flareX: 880, flareY: 310, flareColor: '130, 200, 255' };
+  }
+
+  // -------------------- ACT 08 (副歌3): 拍立得化学显影 + 盖邮戳 (43.60 - 50.60) --------------------
+  else if (t < 50.60) {
+    showOnly('scene3');
+    darkHud = false; chapter = 'ACT.08 // POLAROID';
+    const lt = t - 43.60, p = lt / 7.0;
+    const pMain = easeOutExpo(lt / 0.92), pMini = easeOutExpo((lt - 0.32) / 0.88);
+    const pVert = easeOutExpo((lt - 0.12) / 0.82), pSub = easeOutCubic((lt - 2.60) / 0.85);
+    // 真实拍立得化学显影效果：从雾白暗淡渐渐清晰显色！
+    const devP = easeOutCubic(clamp(lt / 2.2));
+    el('s3-dev-img').style.filter = `brightness(${lerp(1.45, 1.0, devP).toFixed(2)}) saturate(${lerp(0.25, 1.05, devP).toFixed(2)}) contrast(${lerp(0.75, 1.04, devP).toFixed(2)})`;
+    // 1.5s 复古邮戳干脆盖下！
+    const stampP = easeOutExpo((lt - 1.45) / 0.45);
+    el('s3-postmark').style.opacity = String(stampP * 0.92);
+    el('s3-postmark').style.transform = `rotate(16deg) scale(${lerp(1.65, 1.0, stampP)})`;
+
+    el('s3-main-photo').style.transform = `perspective(1200px) rotateY(${lerp(-8, 3, p)}deg) translateY(${(1 - pMain) * 58}px) rotate(${1.5 - p * 1.5}deg)`;
+    el('s3-main-photo').style.opacity = String(pMain);
+    el('s3-mini-photo').style.transform = `perspective(1200px) rotateY(${lerp(10, -4, p)}deg) translateY(${(1 - pMini) * 70}px) rotate(${-4.5 + p * 1.2}deg)`;
+    el('s3-mini-photo').style.opacity = String(pMini);
+    el('s3-title-vert').style.transform = `translateY(${(1 - pVert) * -45}px)`; el('s3-title-vert').style.opacity = String(pVert);
+    el('s3-sub-wrap').style.transform = `translateX(${(1 - pSub) * 40}px)`; el('s3-sub-wrap').style.opacity = String(pSub);
+    el('s3-ghost').style.transform = `translateX(${-p * 85}px)`;
+    fx = { bokeh: true, bokehColor: '140, 185, 235', bokehScale: 0.70, petals: true, petalCount: 14, petalSpeed: 0.50 };
+  }
+
+  // -------------------- ACT 09 (副歌4): 雨后彩虹日晕 + 液态金音波 (50.60 - 59.40) --------------------
+  else if (t < 59.40) {
+    showOnly('scene4');
+    darkHud = true; chapter = 'ACT.09 // SUNNY HALO';
+    const lt = t - 50.60, p = lt / 8.80;
+    const skyClear = easeInOutCubic((lt - 3.85) / 1.80);
+    el('s4-day-sky').style.opacity = String(skyClear);
+    el('s4-sky-glow').style.opacity = String(1 - skyClear * 0.78);
+    el('s4-rainbow-halo').style.opacity = String(skyClear * 0.92);
+    el('s4-rainbow-halo').style.transform = `scale(${0.92 + skyClear * 0.14})`;
+    drawLiquidWaves(t, energy, skyClear);
+
+    const sunAppear = easeOutExpo(lt / 1.25);
+    const sunScale = (0.35 + sunAppear * 0.65) * (0.98 + energy * 0.08 + p * 0.06);
+    el('s4-sun-core').style.transform = `scale(${sunScale})`; el('s4-sun-core').style.opacity = String(clamp(lt / 0.5));
+    el('s4-ring-1').setAttribute('transform', `rotate(${lt * 12} 350 350)`);
+    el('s4-ring-2').setAttribute('transform', `rotate(${-lt * 8} 350 350)`);
+    el('s4-orbit-svg').style.opacity = String(easeOutCubic((lt - 0.25) / 0.95));
+    el('s4-orbit-svg').style.transform = `scale(${0.86 + sunAppear * 0.14})`;
+
+    const pTop = easeOutCubic((lt - 0.22) / 0.75), pHero = easeOutExpo((lt - 0.68) / 0.90), pSec = easeOutCubic((lt - 3.70) / 0.90);
+    el('s4-top-tag').style.opacity = String(pTop); el('s4-top-tag').style.transform = `translateY(${(1 - pTop) * 20}px)`;
+    el('s4-hero').style.opacity = String(pHero); el('s4-hero').style.transform = `scale(${1.18 - pHero * 0.18})`;
+    el('s4-second-line').style.opacity = String(pSec); el('s4-second-line').style.transform = `translateY(${(1 - pSec) * 28}px)`;
+
+    fx = {
+      radialViz: clamp(lt / 0.8) * (1 - skyClear * 0.25), radialY: 496, radialR: 222,
+      godRays: skyClear > 0.05, godRayAlpha: 0.22 * skyClear,
+      bokeh: true, bokehScreen: true, bokehColor: '255, 240, 180', bokehScale: 1.25,
+      petals: true, petalCount: 36, petalSpeed: 0.80,
+      flare: 0.42 + energy * 0.22, flareX: 960, flareY: 496, flareColor: '255, 232, 150'
+    };
+  }
+
+  // -------------------- ACT 10-11 (副歌5-6): 镂空穿屏 -> 双眸流光 -> 动态泪珠 (59.40 - 71.60) --------------------
+  else if (t < 71.60) {
+    showOnly('scene56');
+    const lt = t - 59.40;
+    if (lt < 1.55) {
+      darkHud = false; chapter = 'ACT.10 // ONCE UPON A TIME';
+      el('s5-knockout-svg').style.opacity = String(lt > 1.20 ? 1 - easeInOutCubic((lt - 1.20) / 0.35) : 1);
+      const zoomThrough = lt < 0.72 ? lerp(0.88, 1.0, easeOutCubic(lt / 0.72)) : lerp(1.0, 9.5, Math.pow((lt - 0.72) / 0.83, 2.4));
+      el('s5-cutout-text').setAttribute('transform', `translate(960 540) scale(${zoomThrough.toFixed(3)}) translate(-960 -540)`);
+      el('s5-cutout-bg').setAttribute('fill', lt < 0.55 ? '#F6F3EB' : '#0E1C32');
+      el('s56-img-open').style.opacity = '1'; el('s56-img-tear').style.opacity = '0';
+      el('s56-img-open').style.transform = `scale(${lerp(1.18, 1.02, easeOutCubic(lt / 1.55))})`;
+      el('s56-sub-wrap').style.opacity = '0';
+    } else {
+      el('s5-knockout-svg').style.opacity = '0'; darkHud = true;
+      const lbP = easeOutExpo((lt - 1.25) / 0.65);
+      el('lb-top').style.height = `${Math.round(122 * lbP)}px`; el('lb-bottom').style.height = `${Math.round(122 * lbP)}px`;
+      el('s56-sub-wrap').style.opacity = '1';
+      drawEyeMicroAnim(t);
+
+      if (t < 64.95) {
+        chapter = 'ACT.10 // ONCE UPON A TIME';
+        const p5 = (t - 60.95) / 4.00;
+        el('s56-img-open').style.opacity = '1'; el('s56-img-tear').style.opacity = '0';
+        el('s56-img-open').style.transform = `scale(${1.02 + p5 * 0.06})`;
+        renderFocusText(el('s56-sub-cn'), '有个人 爱你很久', t - 60.95, 0.9);
+        el('s56-sub-en').textContent = 'ONCE UPON A TIME, SOMEONE LOVED YOU FOR SO LONG // 10';
+        fx = { bokeh: true, bokehScreen: true, bokehColor: '255, 232, 165', bokehScale: 0.78 };
+      } else {
+        chapter = 'ACT.11 // TEARS & WIND';
+        const lt6 = t - 64.95, p6 = lt6 / 6.65, tearBlend = easeInOutCubic(lt6 / 1.55);
+        el('s56-img-open').style.opacity = String(1 - tearBlend); el('s56-img-tear').style.opacity = String(tearBlend);
+        el('s56-img-open').style.transform = `scale(${1.08 + p6 * 0.03})`; el('s56-img-tear').style.transform = `scale(${1.0 + p6 * 0.07})`;
+        const scatter = clamp((lt6 - 4.00) / 2.45);
+        if (lt6 < 2.05) {
+          renderFocusText(el('s56-sub-cn'), '但偏偏 风渐渐', lt6, 0.75);
+          el('s56-sub-en').textContent = 'YET THE WIND SLOWLY BLEW THE DISTANCE SO FAR AWAY // 11';
+        } else {
+          el('s56-sub-en').textContent = 'YET THE WIND SLOWLY BLEW THE DISTANCE SO FAR AWAY // 11';
+          renderWindText(el('s56-sub-cn'), '把距离吹得好远', scatter);
+        }
+        fx = { petals: true, petalCount: 48, petalSpeed: 1.85, flare: 0.22 * tearBlend, flareX: 680, flareY: 560, flareColor: '145, 200, 255' };
+      }
+    }
+  }
+
+  // -------------------- ACT 12-13 (副歌7-8): 3D 回忆胶片长卷 + 磁带停转闭环终幕 (71.60 - 91.00) --------------------
+  else {
+    showOnly('scene78');
+    darkHud = false;
+    const lt = t - 71.60, pAll = lt / 19.40, walkAway = easeInOutCubic((t - 78.60) / 5.00);
+    const girlScale = lerp(1.0, 1.045, clamp(lt / 7.0)) * (1 - walkAway * 0.14);
+    const girlAlpha = clamp(lt / 0.5) * (1 - walkAway * 0.72);
+    el('s78-girl-wrap').style.transform = `translate(${walkAway * 40}px, ${(1 - easeOutExpo(lt / 1.1)) * 40 - walkAway * 20}px) scale(${girlScale})`;
+    el('s78-girl-wrap').style.opacity = String(girlAlpha);
+    el('s78-ghost').style.transform = `translateX(${pAll * 140}px)`;
+
+    const stripFade = clamp(lt / 1.0) * (t > 83.20 ? 1 - clamp((t - 83.20) / 0.90) : 1);
+    el('filmstrip-3d').style.opacity = String(stripFade * 0.92);
+    el('filmstrip-3d').style.transform = `perspective(1200px) rotateX(14deg) rotateZ(-3.2deg) translateX(${lerp(80, -1120, clamp(lt / 12.5))}px)`;
+
+    if (t < 78.60) {
+      chapter = 'ACT.12 // ONE MORE DAY';
+      const p1 = easeOutExpo((lt - 0.15) / 0.85), p2 = easeOutCubic((lt - 2.75) / 0.90);
+      const fade7 = t > 77.90 ? 1 - easeInOutCubic((t - 77.90) / 0.70) : 1;
+      el('s7-copy').style.opacity = String(fade7);
+      el('s7-title-1').style.transform = `translateX(${(1 - p1) * -48}px)`; el('s7-title-1').style.opacity = String(p1);
+      el('s7-divider').style.width = `${140 * p1}px`;
+      el('s7-title-2').style.transform = `translateY(${(1 - p2) * 28}px)`; el('s7-title-2').style.opacity = String(p2);
+      el('s7-tag').style.opacity = String(p2 * 0.85);
+      el('s8-copy-box').style.opacity = '0'; el('s8-bye-stage').style.opacity = '0';
+    } else {
+      chapter = 'ACT.13 // SIDE A END';
+      el('s7-copy').style.opacity = '0';
+      const lt8 = t - 78.60, pL1 = easeOutExpo((lt8 - 0.25) / 0.85), pL2 = easeOutExpo((lt8 - 2.55) / 0.85);
+      el('s8-copy-box').style.opacity = '1';
+      el('s8-line1').style.opacity = String(pL1); el('s8-line1').style.transform = `translateY(${(1 - pL1) * 24}px)`;
+      el('s8-line2').style.opacity = String(pL2); el('s8-line2').style.transform = `translateY(${(1 - pL2) * 24}px)`;
+
+      if (t >= 84.05) {
+        const pBye = easeOutExpo((t - 84.05) / 0.95);
+        el('s8-bye-stage').style.opacity = String(clamp((t - 84.05) / 0.55));
+        el('s8-bye-word').style.transform = `scale(${1.12 - pBye * 0.12})`; el('s8-bye-word').style.opacity = String(pBye);
+        el('s8-bye-sub').style.opacity = String(easeOutCubic((t - 84.85) / 0.9));
+        el('s8-tape-stop').style.opacity = String(easeOutCubic((t - 85.40) / 0.9));
+        el('s8-end-card').style.opacity = String(easeOutCubic((t - 85.85) / 1.0));
+      } else { el('s8-bye-stage').style.opacity = '0'; }
+      if (t > 88.20) el('outro-fade').style.opacity = String(easeInOutCubic((t - 88.20) / 2.80));
+    }
+    fx = { godRays: true, godRayAlpha: 0.12 * (1 - walkAway * 0.6), petals: true, petalCount: 22, petalSpeed: 0.48, bokeh: true, bokehColor: '235, 195, 95', bokehScale: 0.55 };
+  }
+
+  el('hud').style.color = darkHud ? 'rgba(235, 243, 255, 0.80)' : 'rgba(23, 43, 73, 0.68)';
+  el('hud-chapter').textContent = chapter;
+  drawFX(t, fx, energy);
+  drawTransitions(t);
+};
+
+window.renderAt(0.65);
+</script>
+</body>
+</html>
