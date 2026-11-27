@@ -1068,8 +1068,8 @@ function drawTransitions(t) {
     g.addColorStop(0.72, `rgba(${cB}, ${0.32 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)');
     trCtx.fillStyle = g; trCtx.fillRect(0, 0, 1920, 1080); trCtx.restore();
   }
-  lightLeak(4.10, 0.85);
-  lightLeak(14.10, 0.85, '255, 215, 130', '255, 160, 90');
+  lightLeak(6.70, 0.85);
+  lightLeak(15.10, 0.85, '255, 215, 130', '255, 160, 90');
   lightLeak(71.15, 0.95, '255, 215, 130', '255, 165, 95');
 
   function breatheDissolve(t0, dur, color = '8, 14, 26', maxA = 0.92) {
@@ -1078,7 +1078,7 @@ function drawTransitions(t) {
     trCtx.fillStyle = `rgba(${color}, ${Math.sin(p * Math.PI) * maxA})`;
     trCtx.fillRect(0, 0, 1920, 1080);
   }
-  breatheDissolve(7.60, 0.85, '8, 18, 34', 0.94);
+  breatheDissolve(10.00, 0.82, '8, 18, 34', 0.94);
   breatheDissolve(21.40, 0.85, '7, 14, 28', 0.94);
   breatheDissolve(30.55, 0.90, '252, 248, 236', 0.96);
 
@@ -1173,24 +1173,24 @@ window.renderAt = function(t) {
 
   let darkHud = true, chapter = 'ACT.01', fx = {};
 
-  // -------------------- ACT 01: 2026->2003 复古磁带时光机 -> 空教室三联斜切分屏 (0.00 - 4.50) --------------------
-  if (t < 4.50) {
+  // -------------------- ACT 01: 2026->2003 复古磁带时光机 -> 空教室三联斜切分屏 (0.00 - 7.10) --------------------
+  if (t < 7.10) {
     showOnly('act1');
     darkHud = true; chapter = 'ACT.01 // 2003 TAPE';
     el('lb-top').style.height = '112px'; el('lb-bottom').style.height = '112px';
-    const p = t / 4.50;
+    const p = t / 7.10;
     el('a1-bg').style.transform = `translate(${lerp(130, -30, easeInOutCubic(p))}px, ${lerp(-100, 12, easeInOutCubic(p))}px) scale(${lerp(1.24, 1.04, easeInOutCubic(p))})`;
 
-    // 0.00 - 1.50s: 2026 倒带回 2003，1.05s 按下 PLAY，1.50s 淡出进入空教室！
-    if (t < 1.55) {
-      const fadeOut = t > 1.15 ? 1 - easeInOutCubic((t - 1.15) / 0.40) : 1;
+    // 0.00 - 3.05s: 覆盖前奏尾句「想起花瓣试着掉落」，2026 倒带回 2003，2.35s 按下 PLAY，3.05s 丝滑融进空教室！
+    if (t < 3.05) {
+      const fadeOut = t > 2.55 ? 1 - easeInOutCubic((t - 2.55) / 0.50) : 1;
       el('cassette-overlay').style.opacity = String(fadeOut);
-      el('cassette-body').style.transform = `scale(${t > 1.15 ? lerp(1.0, 1.14, (t - 1.15) / 0.40) : 1.0})`;
-      const rewP = easeOutCubic(clamp(t / 1.02));
+      el('cassette-body').style.transform = `scale(${t > 2.55 ? lerp(1.0, 1.14, (t - 2.55) / 0.50) : 1.0})`;
+      const rewP = easeOutCubic(clamp(t / 2.25));
       const yr = Math.round(lerp(2026, 2003, rewP));
       el('cas-year-num').textContent = String(yr);
-      el('cas-status').textContent = t < 1.02 ? '◄◄ REW' : '▶ PLAY';
-      const spin = t < 1.02 ? -t * 720 : (t - 1.02) * 140;
+      el('cas-status').textContent = t < 2.25 ? '◄◄ REW' : '▶ PLAY';
+      const spin = t < 2.25 ? -t * 540 : (t - 2.25) * 140;
       el('cas-reel-l').setAttribute('transform', `rotate(${spin} 40 40)`);
       el('cas-reel-r').setAttribute('transform', `rotate(${spin} 40 40)`);
       el('a1-sub').style.opacity = '0';
@@ -1198,70 +1198,70 @@ window.renderAt = function(t) {
     } else {
       el('cassette-overlay').style.opacity = '0';
       el('a1-sub').style.opacity = '1';
-      if (t >= 2.80) {
-        const sp = easeOutExpo((t - 2.80) / 0.65);
+      if (t >= 5.20) {
+        const sp = easeOutExpo((t - 5.20) / 0.65);
         el('a1-split-wrap').style.opacity = String(sp);
-        el('a1-p1').style.transform = `skewX(-7deg) translateY(${(1 - sp) * 120 - (t - 2.80) * 14}px)`;
-        el('a1-p2').style.transform = `skewX(-7deg) translateY(${(1 - sp) * -120 + (t - 2.80) * 14}px)`;
-        el('a1-p3').style.transform = `skewX(-7deg) translateY(${(1 - sp) * 120 - (t - 2.80) * 14}px)`;
+        el('a1-p1').style.transform = `skewX(-7deg) translateY(${(1 - sp) * 120 - (t - 5.20) * 14}px)`;
+        el('a1-p2').style.transform = `skewX(-7deg) translateY(${(1 - sp) * -120 + (t - 5.20) * 14}px)`;
+        el('a1-p3').style.transform = `skewX(-7deg) translateY(${(1 - sp) * 120 - (t - 5.20) * 14}px)`;
       } else { el('a1-split-wrap').style.opacity = '0'; }
 
-      if (t < 2.85) {
-        renderFocusText(el('a1-sub-cn'), '为你翘课的那一天', t - 1.45, 0.85);
+      if (t < 5.25) {
+        renderFocusText(el('a1-sub-cn'), '为你翘课的那一天', t - 3.15, 0.78);
         el('a1-sub-en').textContent = 'THE DAY I SKIPPED CLASS FOR YOU // 01';
       } else {
-        renderFocusText(el('a1-sub-cn'), '花落的那一天', t - 2.85, 0.78);
+        renderFocusText(el('a1-sub-cn'), '花落的那一天', t - 5.25, 0.72);
         el('a1-sub-en').textContent = 'THE DAY THE PETALS FELL // 01';
       }
     }
     fx = { godRays: true, godRayAlpha: 0.16, bokeh: true, bokehScreen: true, bokehColor: '255, 232, 165', petals: true, petalCount: 22, petalSpeed: 0.65, flare: 0.25, flareX: 480, flareY: 360, flareColor: '255, 215, 130' };
   }
 
-  // -------------------- ACT 02: 纸飞机划过发光五线谱黑板 (4.50 - 8.00) --------------------
-  else if (t < 8.00) {
+  // -------------------- ACT 02: 纸飞机划过发光五线谱黑板 (7.10 - 10.40) --------------------
+  else if (t < 10.40) {
     showOnly('act2');
     darkHud = true; chapter = 'ACT.02 // PAPER PLANE';
     el('lb-top').style.height = '112px'; el('lb-bottom').style.height = '112px';
-    const lt = t - 4.50;
+    const lt = t - 7.10;
     drawPaperPlane(lt);
     noteEls.forEach((n, idx) => {
-      const active = easeOutCubic((lt - idx * 0.30) / 0.40);
+      const active = easeOutCubic((lt - idx * 0.28) / 0.38);
       n.setAttribute('opacity', String(0.22 + active * 0.78));
       n.setAttribute('r', String(7 + active * 4.8));
     });
-    renderFocusText(el('a2-chalk-1'), '教室的那一间', lt - 0.10, 0.90);
-    if (lt > 1.55) {
+    renderFocusText(el('a2-chalk-1'), '教室的那一间', lt - 0.05, 0.78);
+    if (lt > 1.65) {
       el('a2-chalk-2').style.opacity = '1';
-      renderFocusText(el('a2-chalk-2'), '我怎么看不见', lt - 1.55, 0.85);
+      renderFocusText(el('a2-chalk-2'), '我怎么看不见', lt - 1.65, 0.75);
     } else { el('a2-chalk-2').style.opacity = '0'; }
     fx = { godRays: true, godRayAlpha: 0.11, bokeh: true, bokehScreen: true, bokehColor: '255, 242, 200', bokehScale: 0.55 };
   }
 
-  // -------------------- ACT 03: 雨夜水面涟漪 + 倒影字 (8.00 - 14.50) --------------------
-  else if (t < 14.50) {
+  // -------------------- ACT 03: 雨夜水面涟漪 + 倒影字 (10.40 - 15.50) --------------------
+  else if (t < 15.50) {
     showOnly('act3');
     darkHud = true; chapter = 'ACT.03 // RAIN RIPPLES';
     el('lb-top').style.height = '112px'; el('lb-bottom').style.height = '112px';
-    const lt = t - 8.00;
+    const lt = t - 10.40;
     drawWaterRipples(t, energy);
-    if (lt < 3.15) {
-      renderFocusText(el('a3-sub-cn'), '消失的下雨天', lt - 0.15, 0.85);
+    if (lt < 1.70) {
+      renderFocusText(el('a3-sub-cn'), '消失的下雨天', lt - 0.05, 0.72);
       el('a3-sub-en').textContent = 'THE RAINY DAY THAT FADED AWAY // 03';
       el('a3-reflect').textContent = '消失的下雨天';
     } else {
-      renderFocusText(el('a3-sub-cn'), '我好想再淋一遍', lt - 3.15, 0.85);
+      renderFocusText(el('a3-sub-cn'), '我好想再淋一遍', lt - 1.70, 0.78);
       el('a3-sub-en').textContent = 'HOW I WISH TO STAND IN THAT RAIN ONCE MORE // 03';
       el('a3-reflect').textContent = '我好想再淋一遍';
     }
     fx = { rain: true, glassDrops: false, flare: 0.24 + energy * 0.15, flareX: 960, flareY: 320, flareColor: '125, 195, 255' };
   }
 
-  // -------------------- ACT 04: 夕阳走廊奔跑 + 监看窗 (14.50 - 21.80) --------------------
+  // -------------------- ACT 04: 夕阳走廊奔跑 + 监看窗 (15.50 - 21.80) --------------------
   else if (t < 21.80) {
     showOnly('act4');
     darkHud = true; chapter = 'ACT.04 // COURAGE';
     el('lb-top').style.height = '76px'; el('lb-bottom').style.height = '76px';
-    const lt = t - 14.50, p = lt / 7.30;
+    const lt = t - 15.50, p = lt / 6.30;
     el('a4-bg').style.transform = `translate(${lerp(55, -80, easeInOutCubic(p))}px, 0px) scale(${lerp(1.04, 1.22, easeInOutCubic(p))})`;
     const pTxt = easeOutExpo((lt - 0.25) / 0.90);
     el('a4-title-wrap').style.opacity = String(pTxt); el('a4-title-wrap').style.transform = `translateX(${(1 - pTxt) * -65}px)`;
